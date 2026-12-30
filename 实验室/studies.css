@@ -1,0 +1,296 @@
+/* Local editions of the five experiments. Their recorded observations, action handlers
+   and playback clocks are embedded intact. Only the view and local links differ. */
+:root {
+  color-scheme:dark;
+  --bg:#10132b;--paper:#151a35;--card:#151a35;--cream:#192047;--white:#192047;
+  --ink:#fff9ee;--sub:#c5d1ed;--soft:#bfceef;--leaf:#99d9ff;--green:#99d9ff;
+  --gold:#ffca87;--rust:#ffca87;--ochre:#ffca87;--amber:#ffca87;--lav:#c5b2ff;
+  --line:#324067;--mint:#1c2d54;--warm:#392c43;--blue:#5688ff;--violet:#9877ed;
+  --serif:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;
+}
+body.study,body.book {display:block;margin:0;gap:0;background:var(--bg);color:var(--ink);font-size:.96rem}
+body::before {
+  content:"";position:absolute;inset:0 0 auto;height:270px;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(0deg,#10132b 0%,#10132b88 17%,transparent 33%,transparent 72%,#10132b 98%),
+    linear-gradient(90deg,#10132b 5%,#10132bfb 23%,#14183de8 41%,#1b215565 74%,#151a3520),
+    linear-gradient(130deg,#283cd599,#4c22bda8),
+    url(../mountains.png) 54% 50%/cover;
+  background-blend-mode:normal,normal,color,normal
+}
+body.study main,body.study header,body.book main,body.book header,body.book footer {
+  width:min(1200px,92%);max-width:none;padding-inline:0;margin-inline:auto
+}
+body.study header,body.book header {
+  gap:clamp(18px,3.5vw,56px);padding-block:7px;justify-content:flex-start;min-height:69px;align-items:center
+}
+header .wordmark {font:700 1.58rem/1.35 var(--serif);letter-spacing:.095em;display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);white-space:nowrap}
+header nav,header .source {display:flex;align-items:center;gap:clamp(13px,2.2vw,34px)}
+header .back {border-left:1px solid #51638b;padding-left:18px;line-height:1.15;margin-left:calc(-1 * clamp(3px,1.6vw,26px));color:var(--sub);font-size:.95rem;text-decoration:none;white-space:nowrap}
+header .source,header .bookmarks {margin-left:auto;gap:15px}
+header .source,header .source button {font-size:.86rem;color:var(--sub)}
+header nav a {position:relative;display:flex;align-items:center;min-height:44px;color:var(--sub);font-size:.94rem;font-weight:500;text-decoration:none;white-space:nowrap}
+header nav a:hover,header .wordmark:hover,header .back:hover {text-decoration:none;color:#ade4ff}
+header nav a[aria-current] {color:var(--ink);font-weight:600}
+header nav a[aria-current]::after {content:"";position:absolute;bottom:0;left:15%;right:15%;height:3px;border-radius:2px;background:var(--blue);box-shadow:0 0 10px #5688ff80}
+.eyebrow,.book .tag {font:500 .82rem/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--gold);letter-spacing:.12em}
+body.study h1,body.book h1 {font:700 clamp(1.87rem,3vw,2.6rem)/1.35 var(--serif);letter-spacing:.015em;color:var(--ink);margin:5px 0 0;text-wrap:balance}
+body.study :is(.intro,.top,.head) {margin:12px 0 24px}
+body.study :is(.intro,.top,.head) p {font-size:.98rem;line-height:1.65;margin-top:6px;color:#d8e1fa;max-width:min(65vw,43em)}
+body.study :is(.experiment,.layout,.console,.game) {gap:clamp(20px,3vw,42px)}
+body.study :is(.card,.panel,.scene,.game) {background:none;border:none;box-shadow:none;border-radius:0;padding:0;overflow:visible}
+body.study .card:not(.playground,.map,.panel) {padding-inline:0}
+body.study h2,body.book h2 {color:var(--ink);font:700 1.4rem/1.45 var(--serif);letter-spacing:.045em}
+body.study .map h2 {font:600 1rem/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+body.study :is(.card,.game,.panel,.scene) {min-width:0}
+body.study :is(.scene,.map,.playground) {
+  padding:18px clamp(17px,1.85vw,28px);background:
+    linear-gradient(#121836f5 0%,#171e44d6 12%,#141b425c 49%,#171e44e5 90%,#121836ff),
+    url(pool.svg) center/100% 100%;border-radius:14px
+}
+body.study :is(.scene,.map,.playground) :is(#mapText,#sceneNote,.hint) {color:#d1defb}
+body :is(button,select):not(.tile,.link,.lite,.score,.text) {color:var(--ink);background:#1b2348;border:1px solid #465884;border-radius:8px}
+body :is(button,select):not(.tile,.link,.lite,.score,.text):hover:enabled {background:#273664;border-color:#7595f3;color:white}
+body button:is(.main,.primary):not(.tile) {background:#8da9ff linear-gradient(120deg,#73a5ff,#9d86ef);border-color:#a2afff;color:#0a1031;font-weight:650}
+body button:is(.main,.primary):not(.tile):hover:enabled {background:linear-gradient(120deg,#a3caff,#c3aeff);color:#0a1031}
+body button:is(.link,.lite,.text),body button:is(.link,.lite,.text):hover {color:var(--leaf);background:none}
+body .source button {background:#141a38;border-color:#49557e;color:var(--sub);font-weight:500}
+body :is(button,select,a,summary,input):focus-visible {outline:2.5px solid var(--gold);outline-offset:3px}
+body button:not(:disabled):active {translate:0 1px}
+body :is(.switch,.mode,.tabs) button {border-radius:0;background:transparent;border:0;border-bottom:2px solid transparent;box-shadow:none}
+body :is(.switch,.mode,.tabs) button[aria-pressed=true],body .tabs button[aria-pressed=true]:hover:enabled {background:linear-gradient(transparent,#5688ff2b);color:var(--ink);box-shadow:inset 0 -3px var(--blue);border:0;border-radius:0}
+body .tabs,body .mode,body .switch:not(label) {background:none;border:0;border-bottom:1px solid var(--line);padding:0;border-radius:0}
+body .tabs button,body .switch:not(label) button {min-height:44px}
+body.study input[type=range],body.book input[type=range] {accent-color:#83acff;cursor:pointer}
+body.study select option {background:#172045;color:#fff9ed}
+body.study .card :is(button,select) {max-width:100%}
+body.study :is(.bar,.actions,.controls,.gameNav) button:not(.tile) {min-height:42px}
+body.study :is(.challenge,.review,#preview,.live,#outcome) {background:#1c284b;color:var(--ink);border:0;border-radius:8px}
+body.study :is(#preview.warm,#outcome.missed) {background:#382d46;box-shadow:inset 3px 0 var(--gold)}
+body.study .challenge {margin-block:18px;padding:16px 20px}
+body.study :is(.cards,.story,.storyGrid) {margin-block:14px;gap:18px}
+body.study :is(.cards,.story,.storyGrid) button {background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
+body.study :is(.cards,.story,.storyGrid) button:hover:enabled {background:none;border-color:var(--leaf)}
+body.study :is(.cards,.story,.storyGrid) button[aria-pressed=true] {border-top:2px solid var(--blue);color:var(--leaf)}
+body.study footer {flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:5px 18px;border-top:1px solid var(--line);padding-top:18px;margin-bottom:32px;font-size:.84rem}
+body.study details {border-color:var(--line)}
+body.study summary {color:var(--lav);min-height:44px}
+body.study :is(.board,#board) {background:#111630;box-shadow:0 0 0 1px #5669a2,0 7px 19px #11173545;border-radius:15px}
+body.study :is(.cell,.tile) {background:#293e71;box-shadow:inset 0 0 0 1px #5269a0,inset 0 -3px #1d2f59,inset 0 2px #6781bb;border-radius:15%}
+body.study :is(.cell,.tile):nth-child(even) {background:#273863}
+body.study .tile.start {background:#30497f}
+body.study .tile.stone {background:#191e40;box-shadow:inset 0 0 0 1px #3b426d}
+body.study .tile:hover:enabled {background:#3c508b;box-shadow:inset 0 0 0 2px var(--green)}
+body.study .tile:focus-visible {outline-offset:-3px}
+body.study :is(.cell,.tile):is(.sun,.goal) {background:#574156;box-shadow:inset 0 0 0 1.2px #cc9669}
+body.study .cell.fog {background:#1a2043;box-shadow:inset 0 0 0 1px #323d66}
+body.study .cell.fog::after {background:#4a5a85}
+body.study .cell.fork {background:#314d89;box-shadow:inset 0 0 0 2.8px var(--gold);outline:0}
+body.study :is(#trail,#chart) [stroke="#439566"],#chart [stroke="#206c50"],#trail [stroke="#247a58"],#trail [stroke="#155b47"] {stroke:var(--green)}
+#chart [fill="#206c50"] {fill:var(--green)}
+#chart [stroke="#d78338"],#trail [stroke="#b45c27"] {stroke:var(--gold)}
+#chart [fill="#d78338"] {fill:var(--gold)}
+#chart [stroke="#d7e2d4"] {stroke:#364771}
+body.study .value {background:#192143;border-radius:7px}
+body.study .value.chosen {background:#203664;color:var(--leaf);box-shadow:inset 0 0 0 1px #648cf1}
+body.study #note {color:var(--sub)}
+body.study #battery i {background:#343f67}
+body.study #battery i.lit {background:var(--green)}
+body.study #battery i.fee {background:var(--gold)}
+body.study :is(.a,.b) {
+  --color:var(--green);--accent:#8abfff;--surface:#1d2b55;--panel:#141d38;--accentbg:#263b6c;
+  --base:#111936;--tile:#293e71;--tile2:#273863;--edge:#1d2f59
+}
+body.study .a {--color:var(--lav);--accent:#baa3ff;--surface:#26274f;--panel:#1b1c40;--accentbg:#2d2e62}
+body.study .arena {border-radius:10px;padding:12px;background:var(--panel)}
+body.study .arena .choice b {color:#10132b}
+body.study .a .cell:not(.sun) {background:#333669;box-shadow:inset 0 0 0 1px #665fa3,inset 0 -2px #2c2952}
+body.study .trace text {fill:#10132b}
+body.study .reason {color:var(--sub)}
+body.study #group,body.study #select,body.study #cases {background:#182244;border-color:#495784}
+body.study .choice select {background:var(--surface);border-color:#465884}
+body.study :is(.matrix,.filters,.options,.methods,.dots) button {background:#171e3e;border-color:#343e68}
+body.study .matrix button.isA {background:#2d2c5d;border-color:var(--lav)}
+body.study .matrix button.isB {background:#1d3459;border-color:var(--green)}
+body.study .matrix button.isA.isB {background:linear-gradient(120deg,#2d2c5d 45%,#1d3459 55%)}
+body.study .matrix .isA::before {color:var(--lav)}
+body.study :is(.options,.methods,.filters,.dots,.totals) button[aria-pressed=true],body.study #alternatives .chosen {background:#263966;border-color:#799cfe;box-shadow:inset 0 0 0 1px #779dfa;color:#edf5ff}
+body.study .matrix td button.good {background:#1e2d51;color:#a8dfff}
+body.study .matrix td button.bad,body.study .methods button.miss[aria-pressed=true] {background:#372945;color:var(--gold);border-color:#875871;box-shadow:none}
+body.study .matrix td button:disabled {color:#8b9ab9}
+body.study .score {color:var(--sub)}
+body.study .score[aria-pressed=true] {background:#233561;box-shadow:inset 0 0 0 1px #779dfa}
+body.study .score:hover:enabled {background:#2e3d6d}
+body.study .track {background:#2a335c}
+body.study .track i {background:#9884df}
+body.study .score.best,body.study .dots .win {color:var(--green)}
+body.study .score.miss,body.study .dots .lost {color:var(--gold)}
+body.study .line.chosen i,body.study .score.best i {background:var(--leaf)}
+body.study .line.less i,body.study .score.miss i {background:var(--gold)}
+body.study .frame {border:4px solid #4e67a9;background:#202a57;box-shadow:0 4px 0 #1a2145}
+body.study .picture,body.study #photo {border:4px solid #34487c;background:#162046;border-radius:8px}
+body.study .option {border-color:#3b4979;background:#161e3f}
+body.study .option .symbol {background:#253765;color:var(--leaf);border-radius:8px}
+body.study #retake .symbol {color:var(--gold);background:#47334e}
+body.study .option .price {color:var(--sub)}
+body.study #retake .price {color:var(--gold)}
+body.study .switch input {background:#566797}
+body.study .switch input:checked {background:#5688ff}
+body.study .switch input:before {background:#f5f1fc}
+body.book::before {height:530px;background-position:50%,50%,50%,60% center;opacity:.59}
+body.book .hero {
+  grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);
+  border:0;background:none;padding:25px 0 26px;gap:16px 40px;border-radius:0;overflow:visible
+}
+body.book .intro p {color:var(--sub);margin-top:13px}
+body.book .tag::before {display:none}
+body.book :is(.choice,.tabs,.controls) {max-width:490px}
+body.book .choice button {border:1px solid #5a73b6;background:#1b2a52;min-height:48px}
+body.book .choice button:hover {border-color:var(--green);background:#2a3e77}
+body.book .choice button svg {color:var(--green)}
+body.book :is(.top,.next .top) {color:var(--green)}
+body.book .board {padding-block:10px 0;position:relative}
+body.book .board::before {content:"";position:absolute;inset:0 0 24px;background:linear-gradient(#14204ca1,#17214b55),url(pool.svg) center/100% 100%;z-index:-1;border-radius:13px}
+body.book .board figcaption {margin-top:13px;color:var(--sub)}
+body.book .head {margin:0 0 16px}
+body.book .cards {display:block}
+body.book .card {
+  display:grid;grid-template-columns:minmax(88px,.57fr) minmax(220px,1.8fr) minmax(260px,1.75fr) minmax(240px,2fr);
+  grid-template-areas:"label title numbers details" "label unit numbers details";
+  align-items:center;gap:6px 2vw;position:relative;background:none;border-radius:0;
+  border:0;border-top:1px solid var(--line);padding:23px 40px 23px 2px;box-shadow:none
+}
+body.book .card:is(:hover,:focus-visible) {transform:none;background:linear-gradient(90deg,transparent,#1b274e9e 14%,#1c2450b8 86%,transparent);box-shadow:none}
+body.book .card .top {grid-area:label;display:grid;justify-items:center;align-content:center;gap:6px}
+body.book .card .badge {background:none;border-radius:0;width:42px;height:42px;padding:0}
+body.book .card .go {position:absolute;right:5px;top:calc(50% - 12px)}
+body.book .card h3 {grid-area:title;align-self:end;margin:0;font-size:1.08rem;line-height:1.55;font-weight:600}
+body.book .card .unit {grid-area:unit;align-self:start;margin:0;color:var(--soft);font-size:.82rem}
+body.book .card dl {grid-area:numbers;border:none;margin:0;padding:0}
+body.book .card dt {font-size:.79rem}
+body.book .card dd {font-size:1.55rem;font-weight:600;padding-bottom:5px}
+body.book .card p {grid-area:details;margin:0;color:var(--sub)}
+body.book .guide {padding:26px 0;background:none;border-block:1px solid var(--line);border-radius:0}
+body.book .guide li {color:var(--sub)}
+body.book .guide h2 {font-size:1.15rem}
+body.book .question h2 {font:600 1.05rem/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+@media(max-width:1050px){
+ body.study main,body.study header,body.book main,body.book header,body.book footer {width:94%}
+ body.study .layout,body.study .experiment,body.study .console,body.study .game {gap:17px}
+ body.study .arena {padding:9px}
+ body.study header,body.book header {gap:19px}
+ header .back {margin-left:-5px;padding-left:14px}
+ header .source {gap:9px}
+ header #source {display:none}
+ body.book .card {grid-template-columns:83px 1.1fr minmax(265px,1fr);grid-template-areas:"label title numbers" "label unit numbers" "label details details";gap:5px 24px}
+ body.book .card p {max-width:none}
+ body.book .hero {gap:13px 22px}
+ body.study :is(.scene,.map,.playground) {padding:14px}
+}
+@media(max-width:840px){
+ body.study header,body.book header {flex-wrap:wrap;gap:4px 14px}
+ body.study header .trailNav {order:3;justify-content:space-between;width:100%;padding-inline:4px}
+ body.study header .back {padding-left:10px;margin-left:0}
+ body.study :is(.intro,.top,.head) p {max-width:80%}
+ body.study :is(.intro,.top,.head) {margin-top:5px}
+ body.study :is(.card,.game,.panel,.scene) {gap:12px}
+ body.study .cards,body.study .story,body.study .storyGrid {gap:12px}
+ body.book .families {margin-left:auto}
+ body.book .hero {gap:12px 15px;padding-block:15px}
+ body.book .intro p {font-size:.9rem;line-height:1.65}
+ body.book .question h2 {font-size:.97rem}
+ body.book h1 {font-size:1.55rem}
+ body.book .choice button {padding-inline:5px;font-size:.85rem}
+}
+@media(max-width:700px){
+ body.study main,body.study header,body.book main,body.book header,body.book footer {width:92%}
+ body.study :is(.experiment,.layout,.game,.console) {gap:25px}
+ body.study :is(.intro,.top,.head) {margin-bottom:17px}
+ body.study h1,body.book h1 {font-size:clamp(1.28rem,5.6vw,1.72rem)}
+ body.study h2,body.book h2 {font-size:1.2rem}
+ body.study :is(.intro,.top,.head) p {max-width:100%;font-size:.9rem}
+ body.study .card.study {gap:13px}
+ body.study .scene,body.study .map,body.study .playground {margin-inline:-5px;padding:12px}
+ body.study .arena {padding:7px}
+ body.study .arenas {gap:8px}
+ body.study footer {margin-bottom:22px}
+ body.study .game .panel {padding:0}
+ body.study .game .scene #board {max-width:300px}
+ body.study .layout .card .sensor {gap:12px}
+ body.study .source button {font-size:.76rem;padding:6px 8px}
+ header .wordmark {font-size:1.27rem;gap:4px}
+ header .wordmark svg {width:33px;height:34px}
+ header .back {font-size:.8rem}
+ header nav a {font-size:.86rem}
+ body.book .bookmarks {width:100%;margin:0;gap:22px}
+ body.book .bookmarks a {display:flex;font-size:.8rem;min-height:36px}
+ body.book .hero {display:grid;grid-template-columns:1fr;gap:12px;grid-template-areas:"intro" "board" "guess";padding-top:7px}
+ body.book .choice,body.book .tabs,body.book .controls {max-width:none}
+ body.book .card {display:grid;grid-template-columns:1fr;grid-template-areas:"label" "title" "unit" "numbers" "details";padding:18px 0 22px;gap:7px}
+ body.book .card .top {display:flex;gap:9px}
+ body.book .card .go {top:28px}
+ body.book .card .badge {width:32px;height:32px}
+ body.book .card dl {padding:6px 0}
+ body.book .card p {font-size:.85rem}
+ body.book .card h3 {font-size:1.08rem}
+ body.book .intro p {margin-top:7px;font-size:.88rem}
+ body.book #map {width:min(100%,390px)}
+ body.book .board {padding-top:6px}
+ body.book .board figcaption {margin-top:10px}
+ body.book .guide {padding:20px 0}
+ body.book .head {margin-bottom:9px}
+}
+@media(max-width:375px){
+ body.study header,body.book header {gap:2px 8px}
+ body.study .source button {font-size:.73rem;padding:5px}
+ header .back {font-size:.76rem}
+ header .wordmark {font-size:1.1rem}
+ header .wordmark svg {width:30px;height:30px}
+ header nav a {font-size:.8rem}
+ body.study .arena {padding:5px}
+ body.study .choice b {width:22px;height:22px}
+ body.study .choice select {padding:3px;font-size:.73rem}
+}
+@media(forced-colors:active){
+ header nav a[aria-current] {text-decoration:underline}
+ body :focus-visible {outline-color:Highlight}
+}
+
+/* Numeric outputs never inherit the old pale-paper ink. */
+body.study :is(.battery,#steps,.meter) {color:var(--ink)}
+body.study :is(.matrix .lab,.challenge p,details p,details li,#reason,.live p,#outcome p,.value b) {color:var(--sub)}
+body.study .value.chosen {color:#9fead2;background:#173c47;box-shadow:inset 0 0 0 1px #77debd}
+body.study .value.chosen b {color:#a2f6dc}
+body.study .value:not(.chosen) b {color:var(--sub)}
+body.study .matrix button:disabled,body.study .filters button:disabled {opacity:.74}
+body.study .sliders output {color:var(--leaf)}
+body.study .dots button.current {box-shadow:inset 0 -3px var(--blue);outline:0;background:#253562}
+body.study .dots button.current:focus-visible {outline:2.5px solid var(--gold);outline-offset:3px}
+body.study .picture rect[fill="#143935"] {fill:#15204a}
+body.book header nav a {display:flex}
+body.book .board #map {overflow:visible}
+body.book .board #trail {stroke-width:4.8}
+body.book .board #grass path {stroke:#9bb6ff}
+body.book .question .text {color:var(--leaf)}
+body.study :is(input[type=range]) {height:32px}
+body.study .param input[type=range] {margin-block:0}
+body.study .switch label {line-height:1.5}
+body.study .gameNav {flex-wrap:wrap}
+body.study .gameNav .row {margin-left:auto}
+body.study .gameNav select {max-width:100%}
+@media(max-width:700px) {
+  body.book::before {height:280px;background-position:50%,50%,50%,50% center}
+  body.study::before {height:255px;opacity:.75}
+  body.study #group {min-width:0;max-width:50%}
+  body.study .gameNav .row {gap:5px}
+  body.study .gameNav .square {min-height:36px;width:32px}
+  body.study .gameNav #map {min-width:0;max-width:120px}
+  body.book .intro p {text-wrap:pretty}
+  body.study .card.panel .title h2 {font-size:1.01rem}
+}
+@media(max-width:355px) {
+  body.study .gameNav {display:grid;grid-template-columns:minmax(0,1fr)}
+  body.study .gameNav #group {max-width:100%;width:100%}
+  body.study .gameNav .row {margin:0;justify-content:space-between}
+  body.study .gameNav #map {flex:1;max-width:none}
+}

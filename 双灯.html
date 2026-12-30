@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>初芽 · 双灯</title>
+<link rel="stylesheet" href="实验室/lab.css">
+<link rel="stylesheet" href="实验室/glow.css">
+<link rel="stylesheet" href="实验室/night.css">
+<script defer src="实验室/glow.js"></script>
+<script defer src="实验室/glow-ui.js"></script>
+</head>
+<body class="chapter deck1">
+<svg class="defs" aria-hidden="true"><defs>    <symbol id="leaf" viewBox="0 0 100 100">
+<defs>
+ <linearGradient id="enamel" x1="0" y1=".2" x2=".78" y2="1"><stop stop-color="#fffdeb"/><stop offset=".39" stop-color="#f2f2ff"/><stop offset=".68" stop-color="#c9d6ff"/><stop offset=".9" stop-color="#888dd6"/><stop offset="1" stop-color="#7169c3"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#f9e6bf"/><stop offset=".39" stop-color="#c9ecff"/><stop offset=".73" stop-color="#709fff"/><stop offset="1" stop-color="#bc8bfa"/></linearGradient>
+ <linearGradient id="glass" x1=".27" y1="0" x2=".55" y2="1"><stop stop-color="#415295"/><stop offset=".31" stop-color="#192552"/><stop offset=".61" stop-color="#0c1539"/><stop offset="1" stop-color="#263872"/></linearGradient>
+ <linearGradient id="azure" x1=".7" y1=".08" x2=".3" y2=".98"><stop stop-color="#92eaff"/><stop offset=".44" stop-color="#5eabff"/><stop offset="1" stop-color="#5143c7"/></linearGradient>
+ <linearGradient id="petal" x1=".05" y1=".03" x2=".84" y2=".87"><stop stop-color="#ffe1ab"/><stop offset=".47" stop-color="#fcacda"/><stop offset="1" stop-color="#8659e9"/></linearGradient>
+ <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#5587ff"/><stop offset=".44" stop-color="#755af6"/><stop offset="1" stop-color="#cf92ff"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#fffbd1"/><stop offset=".68" stop-color="#ffe1a7"/><stop offset="1" stop-color="#ffb679"/></radialGradient>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="50" cy="95" rx="34" ry="4" fill="#0b1236" opacity=".66"/>
+ <g stroke="#18214b" stroke-width="2">
+  <path d="M30 78q-6 4-7 11t8 7h6q7 0 6-10m28-8q6 4 7 11t-8 7h-6q-7 0-6-10" fill="url(#enamel)"/>
+  <path d="M29 65C20 92 39 92 49 92S79 93 71 65" fill="url(#enamel)"/>
+  <path d="M27 63c-7-1-17 10-14 17 2 4 8 3 12-2l5-7m42-7c7 0 16 8 15 14-1 6-8 6-12 0l-6-7" fill="url(#enamel)"/>
+ </g>
+ <path d="M30 68q5 10 20 10t20-10" fill="#5556a8"/>
+ <circle cx="48" cy="83" r="4" fill="#253566" stroke="#7c96dd" stroke-width="2"/>
+ <circle cx="48" cy="83" r="2.2" fill="#ffda91"/>
+ <path d="M31 66q12 8 42-1l3 5q-11 7-23 6-15 1-25-5Z" fill="url(#ribbon)" stroke="#2c3374" stroke-width="1.8"/>
+ <path d="M64 68q15 2 23-7l9-3-3 7 4 3c-13 0-13 8-28 4" fill="url(#ribbon)" stroke="#413595" stroke-width="1.5"/>
+ <path d="M46 31Q44 18 60 12M45 31Q43 23 30 17" fill="none" stroke="#a2dcff" stroke-width="3"/>
+ <path d="M46 24C42 6 61 4 79 2 78 20 66 27 46 24Z" fill="url(#azure)" stroke="#bcddff" stroke-width="1.3"/>
+ <path d="M47 23 58 16Q70 10 78 3 73 24 47 23Z" fill="#4958d0"/>
+ <path d="M46 24Q54 12 71 8M54 17l9 1" fill="none" stroke="#edffff" stroke-width="1.6"/>
+ <path d="M42 26Q26 29 17 9C33 8 41 11 42 26Z" fill="url(#petal)" stroke="#f5cbdc" stroke-width="1.3"/>
+ <path d="M42 26Q33 16 22 12" stroke="#fff0cd" fill="none" stroke-width="1.7"/>
+ <path d="M12 51C12 31 27 26 49 26S88 30 88 51Q88 72 59 72H38Q12 71 12 51Z" fill="url(#enamel)" stroke="#192453" stroke-width="2.5"/>
+ <path d="M13 50C13 31 30 27 48 27S83 31 86 46" fill="none" stroke="#fff9dc" stroke-width="2"/>
+ <rect x="9" y="44" width="9" height="17" rx="4" fill="url(#rim)" stroke="#304074" stroke-width="1.5"/>
+ <rect x="78" y="43" width="12" height="19" rx="5" fill="url(#azure)" stroke="#283563" stroke-width="1.8"/>
+ <path d="M85 47v9" stroke="#c1e4ff" stroke-width="1.8"/>
+ <path d="M16 51C16 37 27 34 45 34S76 36 76 51Q76 66 46 66T16 51Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+ <path d="M20 46q2-8 14-9l-9 10Z" fill="#c7e5ff" opacity=".22"/>
+ <path d="M28 39q9-4 25-3" fill="none" stroke="#d0eaff" stroke-width="1.5" opacity=".84"/>
+ <g fill="#a5e6ff">
+  <rect x="29" y="43" width="7" height="13" rx="3.5"/><rect x="55" y="43" width="7" height="13" rx="3.5"/>
+  <path d="M42 55q3 4 7 0" fill="none" stroke="#b4ebff" stroke-width="2.3"/>
+ </g>
+ <path d="M32 45v6m26-6v6" stroke="#edffff" stroke-width="3"/>
+ <path d="M25 56h4m33 0h4" stroke="#fdb6c0" stroke-width="2.6"/>
+ <path d="M67 64l5-2" stroke="#555fa2" stroke-width="1.4"/>
+</g>
+    </symbol>
+</defs></svg>
+<header id="top"><a href="初芽.html" class="brand"><svg aria-hidden="true"><use href="#leaf"/></svg>初芽</a><nav class="families" aria-label="初芽实验"><a href="初芽.html">转弯</a><a aria-current="page" href="#top">双灯</a><a href="合行/index.html">合行</a><a href="成长记录.html">成长记录</a></nav><nav class="folio" aria-label="双灯实验"><a href="#glowLab">训练</a><a href="#manual">手算</a><a href="#series">对照</a><a href="#papers">原理</a></nav></header>
+<main>
+ <div class="hero">
+    <div class="hero-art" aria-hidden="true"><svg width="520" height="236" viewBox="0 0 520 236" fill="none"><defs>
+      <radialGradient id="flare"><stop stop-color="#ffe9b4" stop-opacity=".96"/><stop offset="1" stop-color="#ffbf82" stop-opacity="0"/></radialGradient>
+      <g id="lantern" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M0-20V35" stroke="#ccc7f1" stroke-width="1.7"/>
+       <path d="m-8 37 8-5 8 5 5 7-13 16-13-16Z" fill="#283573" stroke="#abbcef" stroke-width="2"/>
+       <path d="M0 35v24L-8 45Z" fill="#6477bd"/>
+       <path d="M0 60v6" stroke="#ffd79a" stroke-width="2.6"/>
+      </g>
+      <g id="flame">
+       <circle cx="0" cy="45" r="39" fill="url(#flare)"/>
+       <path d="m-8 37 8-5 8 5 5 7-13 16-13-16Z" fill="#ffcf7f" stroke="#fff0bd" stroke-width="2.6"/>
+       <path d="M0 35v24L-8 45Z" fill="#fff6dc"/>
+      </g>
+    </defs>
+    <g transform="translate(223 2) scale(1.49)"><use href="#lantern"/><use id="leftLight" href="#flame" opacity=".15"/></g>
+    <g transform="translate(403 -4) scale(1.31)"><use href="#lantern"/><use id="rightLight" href="#flame" opacity=".87"/></g></svg></div>
+    <span class="meta">双灯　·　反向传播</span>
+    <h1>两盏灯，亮一盏才出发</h1>
+    <p>亮度达到 50% 就算亮。先教小芽认出四个角，<br>再拖动光点，试试两盏半明半暗的灯。</p>
+  </div>
+ <noscript><p class="paper">先画一个正方形。左上和右下出发，另两个角留下。一条直线能把它们分开吗？</p></noscript>
+ <section id="glowLab" aria-label="双灯训练">
+  <figure class="lake">
+   <div class="skyrow">
+    <span class="thread"><i class="gold"></i>猜出发</span><span class="thread"><i class="violet"></i>猜留下</span>
+    <label><input id="mistakes" type="checkbox" checked>标错点 ×</label>
+   </div>
+   <canvas width="960" height="680" tabindex="0" id="field" aria-describedby="fieldHelp" aria-label="横轴为左灯，纵轴为右灯。拖动或用方向键调节亮度。"></canvas>
+   <div class="timeline">   <div class="scrub"><span>0</span><input type="range" id="clock" min="0" max="240" value="0" aria-label="训练步数"><span id="last">240</span></div>
+   <div class="transport">
+    <button class="primary" id="train">开始训练</button>
+    <button id="before" aria-label="退一步">−1</button><button id="after" aria-label="进一步">+1</button>
+    <button id="end" class="subtle">到终点</button><button id="extend" class="subtle">再练 260 步</button>
+   </div>
+   </div>
+   <figcaption>
+    <div class="dials">
+     <label>左灯 <input id="left" type="range" value="35" min="0" max="100"><output for="left" id="leftV"></output></label>
+     <label>右灯 <input id="right" type="range" value="85" min="0" max="100"><output for="right" id="rightV"></output></label>
+    </div>
+    <div class="readbar"><span id="verdict"><strong id="prediction"></strong> <span id="scoreText"></span> <span class="result"><b id="matchSign" aria-hidden="true"></b> <span id="answerText"></span></span></span><button id="nextMiss" class="subtle">找一个错点 →</button></div>
+    <span class="note" id="fieldHelp">白色光点是当前亮度。小圆圈是训练样例，猜中时圆心亮起。薄荷绿线是模型分界，细虚线是正确分界。方向键调 1%，按住 Shift 调 10%。</span>
+   </figcaption>
+  </figure>
+  <div class="tutor panel">
+   <div class="readbar"><h2>教它辨光</h2><span id="epoch">第 0 步</span></div>
+   <div class="model-row">
+    <label>模型<select id="architecture"><option value="hidden">三颗隐层神经元</option><option value="line">一条直线</option><option value="zero">三颗 · 全零起步</option></select></label>
+    <label>初始种子<input id="seed" type="number" min="1" max="256" inputmode="numeric" value="17"></label>
+   </div>
+   <label class="eta">学习率<input type="range" id="eta" min="0" max="2" value="0.6" step="0.05"><output id="rate" for="eta"></output></label>
+   <label class="extra"><input type="checkbox" id="extra">再给 8 个靠近分界的样例</label>
+   <div class="numbers" aria-label="当前测量">
+    <span>四个角<b id="corner"></b></span><span>未教的 100 点<b id="holdout"></b></span><span>训练损失<b id="bce"></b></span>
+   </div>
+   <canvas id="curve" width="840" height="115" role="img" aria-label="训练损失曲线，越低越好。可在下方拖动训练步数。"></canvas>
+   <p id="find"></p>
+   <div class="readbar"><a href="#manual">我来更新一次权重 ↓</a><button id="restart" class="subtle">恢复初始条件</button></div>
+  </div>
+ </section>
+ <section class="paper" id="manual">
+  <div class="readbar"><h2>算一步，再交还给它</h2><button class="subtle" id="freeze">停在当前步</button></div>
+  <p>选一根连接。它应该把数字调大还是调小？先用「原权重 − 学习率 × 梯度」估一次，误差在 0.0001 以内即可。</p>
+  <div class="calc">
+   <label>连接<select id="weight"></select></label>
+   <div class="formula"><span id="expr"></span><span>≈</span><input type="text" id="guess" aria-label="下一步权重" maxlength="25" autocomplete="off" spellcheck="false" placeholder="输入小数"></div>
+   <button id="check" class="primary">验算</button><button id="revealW">逐项看</button><button id="take" disabled>落到下一步</button>
+  </div>
+  <p id="feedback" role="status"></p>
+  <details><summary>梯度从哪儿来？拆开当前这一批。</summary>
+   <p>两个输入先从 0…1 换算到 −1…1。输出把加权和 z 送入 sigmoid，给出出发分数 p。目标 t 取 0 或 1。二元交叉熵对 z 的导数是 p − t。直连权重乘上对应输入，输出权重乘上隐层响应。往前传一层还要乘输出权重和 1 − tanh²。最后对整批取平均。</p>
+   <div class="tablewrap"><table><caption id="derivCaption"></caption><thead><tr><th>左 / 右</th><th>目标</th><th>分数 p</th><th>p − t</th><th>对这根连接</th></tr></thead><tbody id="gradientRows"></tbody></table></div>
+   <p id="mean"></p>
+  </details>
+ </section>
+ <section class="paper" id="series">
+  <h2>多教八个例子，结果会更好吗？</h2>
+  <p>固定三颗隐层神经元、学习率 0.6 和 240 步。拯救者上的 Python 和本页的 JavaScript 分别计算了 256 对结果，每对只改样例。下图每一笔代表一个初始种子。</p>
+  <div class="survey"><canvas id="seeds" width="1280" height="280" aria-label="补样例后答对数量的变化。横轴是种子 1 至 256。下方可用滑杆读取每组数据。"></canvas>
+   <div><p id="pairs"></p><p id="avgs"></p><p class="note">相同的 100 个网格点会反复用来找问题。这里估计的是这张网格上的变化，无法保证对别的光照分布也成立。</p></div>
+  </div>
+  <div class="which"><label>种子 <output id="which"></output><input type="range" id="point" min="1" max="256" value="17"></label><button id="dropA">看第 9 组</button><button id="dropB">看第 17 组</button><button id="success">看第 31 组</button></div>
+  <div class="which"><p id="pair"></p><button id="load4">试四个角</button><button class="primary" id="load12">试补八例</button></div>
+  <p>你可以先试第 17 组，再把训练延长到 500 步。再换到第 9 组，重复相同操作。哪一组的结论要改？</p>
+ </section>
+ <section id="papers" class="paper"><h2>把这一步放回 AI 史里</h2>
+  <article><time>1958</time><div><h3>先问模型有没有本事</h3><p>Rosenblatt 的感知机把学习变成一条可改的规则。本页的直线用现代逻辑回归做对照。只靠一条分界线，两条对角线的中点却是同一点，它没法让两对角点分居两侧。再多跑几步也不行。</p><button id="lineTrial" class="subtle">把模型换成一条直线 ↑</button></div></article>
+  <article><time>1986</time><div><h3>把一次错误分给每一根连接</h3><p>Rumelhart、Hinton 和 Williams 展示了反向传播怎样学到中间表示。试一次全零起步。隐层输出全是零，输出权重也是零，标签又刚好平衡。逐项看梯度，找到它停住的原因，再换回随机初值。</p><button id="zeroTrial" class="subtle">让网络从全零起步 ↑</button></div></article>
+  <article><time>1992 · 2015</time><div><h3>只有到终点才收到得分怎么办？</h3><p>Watkins 和 Dayan 研究 Q 学习，Lin 研究怎样重放经验。DQN 后来让网络从像素估计动作价值。回到小芽走路，把成功的路倒着教，再试第 318 张图。这里用表格，能逐格检查每次改分。</p><a href="初芽.html">教小芽走路 →</a></div></article>
+  <article><time>2017</time><div><h3>一句话里，哪些词应该互相看见？</h3><p>Transformer 用注意力连接不同位置。到栖山的「我的第一本双语语料」里换掉一个词，先看权重怎么变，再看译文有没有变好。把最后一组句子留到最后才拆开。</p></div></article>
+  <details><summary>实验约定与原文索引</summary><p>每步都用整批更新。四个角是两盏灯各取 0% 或 100% 的组合。补样例用 40%、60% 与 10%、90% 各配一次再交换两轴。评估只用两轴各取 5%、15% 直到 95% 的 10 × 10 个中心点。分数大于 0.5 + 10⁻⁹ 才猜出发，避免舍入误差在平局附近翻转答案。画面的颜色表示分数，训练和判题都用未舍入的值。</p><p>原文可按题名或编号查找。The Perceptron（1958，DOI 10.1037/h0042519），Learning representations by back-propagating errors（1986，DOI 10.1038/323533a0），Q-learning（1992），Self-improving reactive agents based on reinforcement learning, planning and teaching（1992），Human-level control through deep reinforcement learning（2015，DOI 10.1038/nature14236），Attention Is All You Need（2017，arXiv 1706.03762）。</p></details>
+ </section>
+</main>
+<footer><span>合成灯光　·　参数只在当前页面生效</span><a href="#top">回到双灯 ↑</a></footer>
+<script type="application/json" id="measurements">{"seeds":[1,256],"rate":0.6,"epochs":240,"grid":100,"added":8,"improved":252,"unchanged":2,"worse":2,"sums":[19754,21727],"runs":[[[4,80],[4,89]],[[4,81],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[2,51],[4,91]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,83],[3,66]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,80],[4,84]],[[2,53],[2,55]],[[4,85],[4,90]],[[2,53],[4,92]],[[4,80],[4,88]],[[4,80],[2,59]],[[4,81],[4,90]],[[4,81],[4,89]],[[4,80],[4,84]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,84],[4,88]],[[4,81],[4,88]],[[4,81],[4,88]],[[4,82],[4,88]],[[4,80],[4,86]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,80],[4,84]],[[4,81],[4,88]],[[2,53],[4,88]],[[4,83],[4,88]],[[4,80],[4,88]],[[4,81],[4,88]],[[2,54],[3,61]],[[4,81],[4,88]],[[4,82],[4,90]],[[4,82],[4,88]],[[2,54],[2,61]],[[4,80],[4,88]],[[2,57],[2,66]],[[4,80],[4,88]],[[4,81],[4,88]],[[4,80],[4,88]],[[2,57],[3,67]],[[4,80],[4,88]],[[4,84],[4,91]],[[4,80],[4,84]],[[4,82],[4,88]],[[4,81],[4,90]],[[4,80],[4,84]],[[4,83],[4,91]],[[2,54],[2,55]],[[4,80],[4,86]],[[4,81],[4,88]],[[4,80],[4,88]],[[4,81],[4,92]],[[4,81],[4,88]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,81],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,78],[4,91]],[[4,81],[4,88]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,83],[4,88]],[[4,82],[4,88]],[[4,82],[4,88]],[[2,53],[4,89]],[[4,84],[4,90]],[[4,80],[4,84]],[[4,81],[4,88]],[[4,80],[4,88]],[[4,81],[4,88]],[[4,80],[4,88]],[[2,56],[3,62]],[[4,81],[4,88]],[[4,80],[4,90]],[[4,81],[4,88]],[[2,54],[3,66]],[[4,80],[4,88]],[[4,80],[4,88]],[[2,54],[2,60]],[[4,80],[4,88]],[[4,83],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,75],[4,86]],[[4,82],[4,88]],[[4,80],[4,88]],[[4,81],[4,90]],[[4,80],[4,84]],[[4,80],[4,89]],[[4,83],[4,88]],[[4,80],[4,86]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[2,56],[3,62]],[[4,81],[4,88]],[[4,81],[4,88]],[[4,80],[4,84]],[[2,53],[4,93]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,81],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,86]],[[4,80],[4,86]],[[4,80],[4,88]],[[4,80],[4,88]],[[2,53],[3,64]],[[2,53],[2,59]],[[4,84],[4,90]],[[4,80],[4,84]],[[4,82],[4,88]],[[4,82],[4,88]],[[4,80],[4,88]],[[4,82],[4,91]],[[4,81],[4,90]],[[4,80],[4,88]],[[4,79],[4,91]],[[4,80],[4,84]],[[2,53],[3,63]],[[4,80],[4,86]],[[4,80],[4,86]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,82],[4,88]],[[4,80],[4,88]],[[2,60],[4,90]],[[4,80],[4,88]],[[2,52],[3,64]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,82],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,81],[4,88]],[[4,80],[4,84]],[[4,80],[4,89]],[[4,81],[4,88]],[[4,80],[4,84]],[[4,80],[4,86]],[[4,80],[4,84]],[[4,82],[4,88]],[[4,82],[4,91]],[[4,83],[4,88]],[[4,80],[4,84]],[[4,81],[4,88]],[[4,82],[4,88]],[[4,82],[4,88]],[[4,80],[4,86]],[[4,82],[4,90]],[[4,82],[4,88]],[[2,55],[3,64]],[[4,80],[4,84]],[[2,53],[3,62]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,82],[4,88]],[[2,52],[3,66]],[[4,80],[4,84]],[[4,81],[4,88]],[[4,80],[4,84]],[[4,81],[4,93]],[[4,80],[4,84]],[[2,53],[2,58]],[[4,80],[4,84]],[[2,56],[3,64]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[2,54],[2,55]],[[4,80],[4,84]],[[4,81],[4,88]],[[4,84],[4,90]],[[4,82],[4,90]],[[4,80],[4,88]],[[2,54],[2,54]],[[4,80],[4,84]],[[4,80],[4,84]],[[2,54],[2,54]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,81],[4,88]],[[2,56],[4,89]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,84],[4,89]],[[4,82],[4,90]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,82],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,81],[4,89]],[[4,81],[4,88]],[[4,80],[4,84]],[[4,80],[4,84]],[[4,84],[4,91]],[[2,52],[3,67]],[[4,81],[4,90]],[[4,84],[4,90]],[[4,81],[4,89]],[[2,54],[4,90]],[[2,54],[4,91]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,81],[4,88]],[[4,80],[4,84]],[[4,84],[4,88]],[[4,82],[4,88]],[[4,80],[4,84]],[[4,80],[4,89]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,81],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,82],[4,88]],[[4,80],[4,88]],[[4,83],[4,88]],[[2,62],[4,90]],[[4,81],[4,88]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,81],[4,88]],[[4,81],[4,90]],[[4,81],[4,88]],[[4,80],[4,84]],[[4,80],[4,88]],[[4,80],[4,88]],[[4,80],[4,84]],[[4,80],[4,87]],[[2,56],[3,65]]]}</script>
+</body></html>

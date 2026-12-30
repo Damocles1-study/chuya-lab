@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline' 'self' file:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>初芽 · 成长记录</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f7ef;--ink:#193e34;--soft:#526d60;--leaf:#16634c;--line:#d8e2d4;--white:#fffef8;--ochre:#994c22;--lt:#e8f1df;--serif:"Songti SC","STSong","SimSun",serif}
+body{margin:0;background:radial-gradient(ellipse at 5vw 8vh,#e7efda,transparent 45vw),var(--paper);color:var(--ink);font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1170px,100%);margin:auto;padding:0 27px}
+header,nav,.brand,.tag,.choice,.tabs,.top,.controls,.head,footer,.guide{display:flex;align-items:center;gap:10px}
+header,.top,.head,footer{justify-content:space-between}
+header{padding-top:18px;padding-bottom:17px}
+.brand{gap:7px;white-space:nowrap;font-size:23px;letter-spacing:2px;font-weight:800}
+.brand span{font-size:14px;font-weight:500;letter-spacing:1.5px;color:var(--soft);margin-left:7px;padding-left:14px;border-left:1px solid #b8cbb7}
+nav{gap:23px;font-size:14px}a{color:var(--leaf);text-underline-offset:4px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1,h2,h3,p,figure,dl,dd{margin:0}svg{display:block}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ba6428;outline-offset:4px}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:600;color:inherit;min-height:43px;line-height:1.4;background:var(--white);border:1px solid #afc5b0;cursor:pointer;border-radius:12px;padding:8px 16px}
+button:hover{background:#f1f7e8;border-color:#7c9e84}
+button:disabled{opacity:.6;cursor:default}
+button.primary{color:#fffef6;background:var(--leaf);border-color:var(--leaf)}
+button.primary:hover{background:#104d3b}
+button.text{border:0;min-height:34px;background:transparent;text-decoration:underline;text-underline-offset:4px;padding:4px 2px;font-size:13px;color:var(--leaf)}
+button.text:hover{color:#072b1e}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#eff4e4 5%,#e3efd9 63%,#d8e7cf);border:1px solid #d0dfc7;display:grid;grid-template-columns:1.18fr 1fr;grid-template-areas:"intro board" "guess board";align-items:center;gap:9px 15px;border-radius:30px;padding:22px 31px 23px 42px}
+.intro{grid-area:intro;align-self:end}.question{grid-area:guess;align-self:start}
+.tag{font-size:13px;color:var(--leaf);letter-spacing:1.2px;font-weight:650;gap:8px}.tag:before{content:"";height:2px;width:23px;background:#7da37d}
+h1{font:800 clamp(29px,3vw,38px)/1.32 var(--serif);margin:9px 0 10px;letter-spacing:0}
+.intro p{max-width:31em;color:#405e50;font-size:16px;line-height:1.8}
+.question h2{font-size:18px;line-height:1.5;margin:5px 0 11px}
+.choice{gap:12px;max-width:430px}.choice button{flex:1;display:flex;justify-content:center;align-items:center;gap:9px;padding:11px 7px}
+.choice svg{width:21px;height:21px;flex-shrink:0}
+.hint{font-size:13px;color:var(--soft);margin-top:10px}
+.board{grid-area:board;min-width:0;align-self:center}
+#map{width:100%;max-width:452px;margin:auto;overflow:visible}
+#bot{transition:transform .24s ease-out}
+.board figcaption{font-size:13px;text-align:center;color:#3e6150;margin-top:2px}
+#answer{min-height:51px;margin:4px 0 8px;font-size:14px}
+.tabs{border:1px solid #c5d8c1;background:#dcead3;border-radius:12px;gap:4px;padding:3px}
+.tabs button{flex:1;min-height:36px;border-radius:9px;font-size:14px;padding:6px 4px;background:transparent;border:1px solid transparent}
+.tabs button[aria-pressed=true]{box-shadow:0 2px 6px #31583215;background:var(--white);color:var(--leaf);border-color:#c6d6bd}
+.tabs button:hover{background:#eaf2df}
+.controls{gap:11px;margin:7px 0 0;font-size:13px}
+.controls input{min-width:50px;flex:1;accent-color:var(--leaf);margin:0;cursor:pointer;height:32px}
+.controls output{min-width:62px}
+.controls button{flex-shrink:0}
+.section{margin-top:27px;scroll-margin-top:16px}
+.head{align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 13px}
+h2{font-size:22px;line-height:1.4}
+.head p{font-size:13px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;grid-column:span 2;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:21px;box-shadow:0 4px 16px -12px #26432d35;padding:18px 21px 17px;text-decoration:none;color:var(--ink);transition:transform .16s,border-color .16s,box-shadow .16s}
+.card:nth-child(n+4){grid-column:span 3}
+.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:#91ae8c;box-shadow:0 9px 18px -10px #244c3430}
+.top{font-size:14px;font-weight:650;letter-spacing:1px;color:var(--leaf);gap:10px;justify-content:flex-start}
+.top .badge{width:39px;height:39px;border-radius:13px;background:var(--tint,#e6f0db);padding:4px}
+.top .go{margin-left:auto;width:22px;height:22px}
+.card h3{margin:9px 0 12px;font-size:18px;font-weight:700;line-height:1.5}
+.card dl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;padding:10px 0;border:1px solid var(--line);border-width:1px 0}
+.card dl>div{display:flex;flex-direction:column-reverse;align-items:center;min-width:0}
+.card dl>div+div{border-left:1px solid var(--line)}
+dt{font-size:13px;white-space:nowrap;color:var(--soft)}
+dd{font-size:28px;font-weight:700;line-height:1.25;color:var(--leaf)}
+dd.low{color:var(--ochre)}
+.card p{font-size:14px;line-height:1.67;color:#486354;margin-top:11px}
+.card .unit{margin-top:0;margin-bottom:8px;color:var(--soft);font-size:13px}
+.next{background:linear-gradient(136deg,#fff9e9,#faf3d9);border-color:#e9dfbd}
+.next .top{color:#854622}.next h3{margin-bottom:5px}.next p{max-width:32em}
+.guide{padding:18px 22px;align-items:flex-start;gap:18px;background:#edf2e4;border-radius:19px;margin:18px 0 9px}
+.guide h2{font-size:17px;margin-right:6px;white-space:nowrap}
+.guide ol{padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none}
+.guide b{display:block;margin-bottom:3px;font-size:15px;color:var(--ink)}
+.guide li{font-size:14px;color:#496354}
+footer{font-size:13px;color:var(--soft);margin:20px auto 34px;flex-wrap:wrap;gap:7px}
+@media(max-width:980px){
+  main,header,footer{padding-left:18px;padding-right:18px}
+  .hero{padding:23px 16px 24px 26px;gap:6px 9px}
+  .intro p{font-size:15px}.question h2{font-size:17px}
+  .cards{gap:10px}.card{padding:15px}.card h3{font-size:16px}.card .unit{font-size:12px}
+  dt{font-size:12px}dd{font-size:25px}.card p{font-size:13px}.guide{flex-direction:column;gap:11px}
+}
+@media(max-width:830px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card,.card:nth-child(n+4){grid-column:span 1}.card:last-child{grid-column:1/-1}
+  .card h3{font-size:17px}.card .unit{font-size:13px}.card p{font-size:14px}.next p{max-width:none}
+  h1{font-size:clamp(22px,3.12vw,26px);letter-spacing:0}.hero{padding:22px;grid-template-columns:1.16fr 1fr}
+  .choice{gap:7px}.choice button{font-size:14px;gap:4px}.intro p{font-size:14px}
+  .controls{gap:7px}.board figcaption{font-size:12px}
+}
+@media(max-width:700px){
+  header,main,footer{max-width:540px;padding-left:13px;padding-right:13px}
+  header{padding-top:11px;padding-bottom:12px}.brand{font-size:20px;gap:4px}.brand svg{width:36px;height:36px}
+  nav{font-size:13px;gap:11px}.brand span{font-size:12px;margin-left:4px;padding-left:10px}
+  .hero{border-radius:22px;grid-template-columns:1fr;grid-template-areas:"intro" "board" "guess";gap:10px;padding:17px 18px}
+  h1{font-size:clamp(21px,5.45vw,29px);margin:6px 0}
+  .intro p{line-height:1.6}
+  #map{width:min(100%,370px)}.question h2{font-size:16px;text-align:center;margin:3px 0 8px}
+  .choice{max-width:none}.choice button{font-size:14px}.hint{text-align:center;font-size:12px}
+  .head{margin-bottom:10px}.head p{font-size:12px;margin:1px 0}
+  h2{font-size:20px}.section{margin-top:21px}.card h3{font-size:18px;margin-top:7px;margin-bottom:7px}
+  .cards{grid-template-columns:1fr}.card{padding:16px 18px;border-radius:18px}.top .badge{width:34px;height:34px}
+  .card dl{padding:9px 0}.card p{margin-top:9px}.guide{padding:16px 18px}
+  .guide ol{grid-template-columns:1fr;gap:11px}.guide li{font-size:13px}.guide b{display:inline;margin-right:9px}
+}
+@media(max-width:395px){nav a:last-child{display:none}.hero{padding:15px 13px}.choice svg{width:18px;height:18px}.question h2{font-size:15px}.card{padding:14px}.controls button{font-size:12px}.tabs button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,#bot{transition:none!important}}
+</style>
+<link rel="stylesheet" href="实验室/studies.css">
+</head>
+<body class="book">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <symbol id="sprout" viewBox="0 0 100 100">
+<defs>
+ <linearGradient id="enamel" x1="0" y1=".2" x2=".78" y2="1"><stop stop-color="#fffdeb"/><stop offset=".39" stop-color="#f2f2ff"/><stop offset=".68" stop-color="#c9d6ff"/><stop offset=".9" stop-color="#888dd6"/><stop offset="1" stop-color="#7169c3"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#f9e6bf"/><stop offset=".39" stop-color="#c9ecff"/><stop offset=".73" stop-color="#709fff"/><stop offset="1" stop-color="#bc8bfa"/></linearGradient>
+ <linearGradient id="glass" x1=".27" y1="0" x2=".55" y2="1"><stop stop-color="#415295"/><stop offset=".31" stop-color="#192552"/><stop offset=".61" stop-color="#0c1539"/><stop offset="1" stop-color="#263872"/></linearGradient>
+ <linearGradient id="azure" x1=".7" y1=".08" x2=".3" y2=".98"><stop stop-color="#92eaff"/><stop offset=".44" stop-color="#5eabff"/><stop offset="1" stop-color="#5143c7"/></linearGradient>
+ <linearGradient id="petal" x1=".05" y1=".03" x2=".84" y2=".87"><stop stop-color="#ffe1ab"/><stop offset=".47" stop-color="#fcacda"/><stop offset="1" stop-color="#8659e9"/></linearGradient>
+ <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#5587ff"/><stop offset=".44" stop-color="#755af6"/><stop offset="1" stop-color="#cf92ff"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#fffbd1"/><stop offset=".68" stop-color="#ffe1a7"/><stop offset="1" stop-color="#ffb679"/></radialGradient>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="50" cy="95" rx="34" ry="4" fill="#0b1236" opacity=".66"/>
+ <g stroke="#18214b" stroke-width="2">
+  <path d="M30 78q-6 4-7 11t8 7h6q7 0 6-10m28-8q6 4 7 11t-8 7h-6q-7 0-6-10" fill="url(#enamel)"/>
+  <path d="M29 65C20 92 39 92 49 92S79 93 71 65" fill="url(#enamel)"/>
+  <path d="M27 63c-7-1-17 10-14 17 2 4 8 3 12-2l5-7m42-7c7 0 16 8 15 14-1 6-8 6-12 0l-6-7" fill="url(#enamel)"/>
+ </g>
+ <path d="M30 68q5 10 20 10t20-10" fill="#5556a8"/>
+ <circle cx="48" cy="83" r="4" fill="#253566" stroke="#7c96dd" stroke-width="2"/>
+ <circle cx="48" cy="83" r="2.2" fill="#ffda91"/>
+ <path d="M31 66q12 8 42-1l3 5q-11 7-23 6-15 1-25-5Z" fill="url(#ribbon)" stroke="#2c3374" stroke-width="1.8"/>
+ <path d="M64 68q15 2 23-7l9-3-3 7 4 3c-13 0-13 8-28 4" fill="url(#ribbon)" stroke="#413595" stroke-width="1.5"/>
+ <path d="M46 31Q44 18 60 12M45 31Q43 23 30 17" fill="none" stroke="#a2dcff" stroke-width="3"/>
+ <path d="M46 24C42 6 61 4 79 2 78 20 66 27 46 24Z" fill="url(#azure)" stroke="#bcddff" stroke-width="1.3"/>
+ <path d="M47 23 58 16Q70 10 78 3 73 24 47 23Z" fill="#4958d0"/>
+ <path d="M46 24Q54 12 71 8M54 17l9 1" fill="none" stroke="#edffff" stroke-width="1.6"/>
+ <path d="M42 26Q26 29 17 9C33 8 41 11 42 26Z" fill="url(#petal)" stroke="#f5cbdc" stroke-width="1.3"/>
+ <path d="M42 26Q33 16 22 12" stroke="#fff0cd" fill="none" stroke-width="1.7"/>
+ <path d="M12 51C12 31 27 26 49 26S88 30 88 51Q88 72 59 72H38Q12 71 12 51Z" fill="url(#enamel)" stroke="#192453" stroke-width="2.5"/>
+ <path d="M13 50C13 31 30 27 48 27S83 31 86 46" fill="none" stroke="#fff9dc" stroke-width="2"/>
+ <rect x="9" y="44" width="9" height="17" rx="4" fill="url(#rim)" stroke="#304074" stroke-width="1.5"/>
+ <rect x="78" y="43" width="12" height="19" rx="5" fill="url(#azure)" stroke="#283563" stroke-width="1.8"/>
+ <path d="M85 47v9" stroke="#c1e4ff" stroke-width="1.8"/>
+ <path d="M16 51C16 37 27 34 45 34S76 36 76 51Q76 66 46 66T16 51Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+ <path d="M20 46q2-8 14-9l-9 10Z" fill="#c7e5ff" opacity=".22"/>
+ <path d="M28 39q9-4 25-3" fill="none" stroke="#d0eaff" stroke-width="1.5" opacity=".84"/>
+ <g fill="#a5e6ff">
+  <rect x="29" y="43" width="7" height="13" rx="3.5"/><rect x="55" y="43" width="7" height="13" rx="3.5"/>
+  <path d="M42 55q3 4 7 0" fill="none" stroke="#b4ebff" stroke-width="2.3"/>
+ </g>
+ <path d="M32 45v6m26-6v6" stroke="#edffff" stroke-width="3"/>
+ <path d="M25 56h4m33 0h4" stroke="#fdb6c0" stroke-width="2.6"/>
+ <path d="M67 64l5-2" stroke="#555fa2" stroke-width="1.4"/>
+</g>
+</symbol>
+  <symbol id="light" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="43" fill="#ffa674" opacity=".09"/>
+<circle cx="50" cy="50" r="32" fill="#ffd78a" opacity=".23"/>
+<circle cx="50" cy="50" r="23" fill="url(#lamp)" stroke="#ffecca" stroke-width="1.8"/>
+<path d="M33 44Q38 32 48 32M32 51v1" stroke="#fff9dc" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M50 3v13M50 84v13M3 50h13m68 0h13M18 18l8 8m48 48 8 8m0-64-8 8M26 74l-8 8" stroke="#ffcf89" stroke-width="3.5" stroke-linecap="round"/>
+<path d="m33 10 2 5m30 70 2 5M10 33l5 2m70 30 5 2m-80 0 5-2m70-30 5-2M33 90l2-5m30-70 2-5" fill="none" stroke="#ffce92" stroke-width="2" stroke-linecap="round"/>
+</symbol>
+  <symbol id="rock" viewBox="0 0 100 100">
+<ellipse cx="50" cy="86" rx="44" ry="8" fill="#0b1230" opacity=".76"/>
+<path d="m4 74 9-29 19-17 16-13 28 4 16 30 5 26-19 10-47 3Z" fill="#343660" stroke="#a49dde" stroke-width="2" stroke-linejoin="round"/>
+<path d="M5 73 14 44 33 28 49 16 76 20 56 37 34 45Z" fill="#7673b1"/>
+<path d="m5 73 32-31 22-6-11 27-14 23Z" fill="#535793"/>
+<path d="M15 45 49 15 75 20 46 28 29 45Z" fill="#a7a3d0"/>
+<path d="m34 87 13-25 22-16 8-24 14 28 4 25-16 9Z" fill="#343668"/>
+<path d="m71 47 6-25 14 28-9-8-3 25Z" fill="#58518c"/>
+<path d="m5 74 31 10 34-5 16-12 10 9-16 9-49 3Z" fill="#242952"/>
+<path d="m17 43 16-12 16-15 18 3M45 44l8-6m-25 29 7-10m33-18 6-12" fill="none" stroke="#beb4ff" stroke-linecap="round" stroke-width="2"/>
+<path d="M13 48 33 31l-2-4 18-9 17 4-9 5-16-2-7 9 3 6-15 1-8 10" fill="#6c88c2"/>
+<path d="M23 39 36 28l13-9 10 3m-6 5 5 2" fill="none" stroke="#a7d7ef" stroke-width="3" stroke-linecap="round"/>
+<path d="M16 78q-1-13-10-18 7 0 14 14-2-20 4-24 2 13-5 29M79 84q-1-12 8-17-3 11-8 17" fill="#8197e2"/>
+</symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M5 19L18 6M7 6H18V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H20M13 5L20 12 13 19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="grass" viewBox="0 0 24 16"><path d="M5 13Q5 9 1 7M11 13Q10 7 13 3M16 14Q18 10 22 9" fill="none" stroke="#86ad66" stroke-linecap="round" stroke-width="2.3"/></symbol>
+</defs>
+</svg>
+<header id="top"><a href="初芽.html" class="wordmark"><svg width="42" height="42" aria-hidden="true"><use href="#sprout"/></svg>初芽</a>
+<nav class="families" aria-label="初芽实验"><a href="初芽.html">转弯</a><a href="双灯.html">双灯</a><a href="合行/index.html">合行</a><a aria-current="page" href="#top">成长记录</a></nav>
+<nav class="bookmarks" aria-label="页内导航"><a href="#experiments">全部实验 ↓</a><a href="#guide">怎么查错</a></nav></header>
+<main>
+<section class="hero" id="first" aria-label="两块石头的真实回放">
+  <div class="intro">
+    <div class="tag">成长记录　/　先猜一步</div>
+    <h1>两块石头，怎么困住了小芽？</h1>
+    <p>小芽练了 1,024 局，学会给方向打分。它要从左上角出发，24 步内走到太阳下。第 4 步，它从右边来到第 2 行第 2 列。</p>
+  </div>
+  <figure class="board">
+    <svg id="map" viewBox="0 0 446 362" role="img" aria-labelledby="mapName mapText">
+      <title id="mapName">两块石头的五行五列地图</title>
+      <desc id="mapText">小芽从左上角向右两步，向下一步，再向左一步。现在位于第 2 行第 2 列，终点在右下角。</desc>
+      <g stroke="#5b73ac" stroke-width="1.4">
+        <rect x="55" y="11" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="123" y="11" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="191" y="11" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="259" y="11" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="327" y="11" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="55" y="79" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="123" y="79" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="191" y="79" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="259" y="79" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="327" y="79" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="55" y="147" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="123" y="147" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="191" y="147" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="259" y="147" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="327" y="147" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="55" y="215" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="123" y="215" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="191" y="215" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="259" y="215" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="327" y="215" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="55" y="283" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="123" y="283" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="191" y="283" width="64" height="64" rx="12" fill="#293e71"/>
+        <rect x="259" y="283" width="64" height="64" rx="12" fill="#273863"/>
+        <rect x="327" y="283" width="64" height="64" rx="12" fill="#293e71"/>
+      </g>
+      <g opacity=".65">
+        <use href="#grass" x="338" y="31" width="23" height="15"/><use href="#grass" x="67" y="107" width="21" height="14"/>
+        <use href="#grass" x="212" y="238" width="20" height="14"/><use href="#grass" x="354" y="186" width="20" height="14"/>
+        <use href="#grass" x="143" y="220" width="22" height="15"/><use href="#grass" x="271" y="299" width="17" height="12"/>
+      </g>
+      <rect x="327" y="281" width="64" height="64" rx="12" fill="#5e4652"/>
+      <use href="#light" x="328" y="284" width="61" height="61"/>
+      <use href="#rock" x="259" y="79" width="64" height="64"/>
+      <use href="#rock" x="191" y="147" width="64" height="64"/>
+      <polyline id="trail" points="87,43 155,43 223,43 223,111 155,111" stroke="#8cdbff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 9" fill="none"/>
+      <circle cx="87" cy="43" r="7" fill="#141b3b" stroke="#8cdbff" stroke-width="3.5"/>
+      <g id="hints" fill="#19264e" stroke="#99dcff" stroke-width="2">
+        <circle cx="223" cy="111" r="17"/><circle cx="155" cy="179" r="17"/>
+        <use href="#arrow" x="211" y="99" width="24" height="24" color="#c2e6ff"/>
+        <use href="#arrow" x="143" y="167" width="24" height="24" transform="rotate(90 155 179)" color="#c2e6ff"/>
+      </g>
+      <g id="bot" style="transform:translate(155px,111px)"><use href="#sprout" x="-34" y="-37" width="68" height="68"/></g>
+    </svg>
+    <figcaption id="position">第 4 步　虚线是小芽刚走过的路</figcaption>
+  </figure>
+  <div class="question">
+    <div id="guess" hidden>
+      <h2>只看学到的分数，你猜它会怎么走？</h2>
+      <div class="choice">
+        <button id="right"><svg aria-hidden="true"><use href="#arrow"/></svg>向右，走回头路</button>
+        <button id="down"><svg aria-hidden="true" style="transform:rotate(90deg)"><use href="#arrow"/></svg>向下，走新路</button>
+      </div>
+      <p class="hint">猜完换种走法，看看从哪一步开始不同。</p>
+    </div>
+    <div id="replay" hidden>
+      <div class="top"><strong id="result" role="status"></strong><button class="text" id="retry">重新猜</button></div>
+      <p id="answer"></p>
+      <div class="tabs" role="group" aria-label="切换回放的走法">
+        <button id="q" aria-pressed="true">只看分数</button>
+        <button id="edge" aria-pressed="false">加上路段记忆</button>
+      </div>
+      <div class="controls"><output id="stepLabel" for="step"></output><input id="step" type="range" min="0" max="24" value="5" aria-label="逐步回放"><button id="finish" class="text">看结局</button></div>
+    </div>
+    <noscript><p>分数让它向右，又走回了上一格。加上路段记忆，它向下改道，第 12 步到达太阳。<a href="记路.html">看记路实验</a></p></noscript>
+  </div>
+</section>
+<section id="experiments" class="section" aria-labelledby="allTitle">
+  <div class="head"><h2 id="allTitle">小芽的五次实验</h2><p>每次只改一个条件，比较同一组样本。</p></div>
+  <div class="cards">
+    <a class="card" href="绕路.html" aria-labelledby="s1 h1">
+      <div class="top"><svg class="badge" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M6 7H21V16H12V28H28" stroke="#9ad8ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="3 4" fill="none"/>
+        <circle cx="6" cy="7" r="3.5" fill="#e8f3df" stroke="#9ad8ff" stroke-width="2"/><use href="#light" x="18" y="17" width="18" height="18"/>
+      </svg><span id="s1">01　绕路</span><svg class="go" aria-hidden="true"><use href="#go"/></svg></div>
+      <h3 id="h1">练得越久，走得越好吗？</h3>
+      <p class="unit">32 张留出的地图 · 通关数</p>
+      <dl>
+        <div><dt>没练过</dt><dd>15</dd></div><div><dt>练 32 局</dt><dd class="low">1</dd></div><div><dt>练 1,024 局</dt><dd>20</dd></div>
+      </dl>
+      <p>小芽用 Q 学习给方向打分。最后多走通了 7 张，也丢了原本能过的 2 张。拖动训练进度，找找它什么时候退步了。</p>
+    </a>
+    <a class="card" href="记路.html" aria-labelledby="s2 h2">
+      <div class="top"><svg class="badge" viewBox="0 0 36 36" style="--tint:#f5ebd6" aria-hidden="true">
+        <g stroke="#d9b4ff" stroke-width="2.3" fill="#edb96a"><path d="M8 8H28V28H8Z" fill="none" stroke-dasharray="2 3"/><path d="M8 8V28H28" fill="none" stroke-width="3.8"/><circle cx="8" cy="8" r="4"/><circle cx="28" cy="8" r="4" fill="#fff6de"/><circle cx="8" cy="28" r="4"/><circle cx="28" cy="28" r="4"/></g>
+      </svg><span id="s2">02　记路</span><svg class="go" aria-hidden="true"><use href="#go"/></svg></div>
+      <h3 id="h2">清空分数，它还能走通吗？</h3>
+      <p class="unit">128 张新普通图 · 通关数</p>
+      <dl>
+        <div><dt>只看 Q</dt><dd>84</dd></div><div><dt>Q 加记路</dt><dd>127</dd></div><div><dt>只记路</dt><dd>128</dd></div>
+      </dl>
+      <p>人给它加了一条规则，优先走本局走得少的路段。切到“新普通图”，清空 Q 再比一遍，看看记路帮了多少忙。</p>
+    </a>
+    <a class="card" href="看路.html" aria-labelledby="s3 h3">
+      <div class="top"><svg class="badge" viewBox="0 0 36 36" style="--tint:#deeeea" aria-hidden="true">
+        <rect x="3" y="4" width="30" height="28" rx="7" fill="#344c97"/>
+        <path d="M8 15H18V9H21V12H24V15H27V21H24V24H21V27H18V21H8Z" fill="#fff4ad"/>
+        <path d="M10 9H13V12H10ZM24 25H27V28H24ZM17 16H20V19H17Z" fill="#a8d4fa"/>
+      </svg><span id="s3">03　看路</span><svg class="go" aria-hidden="true"><use href="#go"/></svg></div>
+      <h3 id="h3">箭头挪了位置，还认得吗？</h3>
+      <p class="unit">400 张暗光、偏移和噪声图 · 认对数</p>
+      <dl>
+        <div><dt>看原画</dt><dd>96</dd></div><div><dt>合并模板</dt><dd>122</dd></div><div><dt>分九位置</dt><dd>325</dd></div>
+      </dl>
+      <p>九个位置各留一份模板，仍有 75 张认错。挑一张把左箭头看成石头的图，移回中心，试试它会不会改口。</p>
+    </a>
+    <a class="card" href="问路.html" aria-labelledby="s4 h4">
+      <div class="top"><svg class="badge" viewBox="0 0 36 36" style="--tint:#e2eee3" aria-hidden="true">
+        <path d="M5 10H11L14 6H23L26 10H31Q34 10 34 14V26Q34 30 30 30H6Q2 30 2 26V14Q2 10 5 10" fill="#94aeff" stroke="#4279b9" stroke-width="2"/>
+        <circle cx="18" cy="20" r="7.4" fill="#fff9d7" stroke="#4279b9" stroke-width="2"/><circle cx="18" cy="20" r="4" fill="#332962"/><circle cx="28" cy="14.5" r="1.8" fill="#ffe692"/>
+      </svg><span id="s4">04　问路</span><svg class="go" aria-hidden="true"><use href="#go"/></svg></div>
+      <h3 id="h4">再拍一张，更准了，走得更远吗？</h3>
+      <p class="unit">128 张绕远图 · 每局 12 格电 · 通关数</p>
+      <dl>
+        <div><dt>靠记忆</dt><dd>61</dd></div><div><dt>信第一次</dt><dd>62</dd></div><div><dt>每次都补拍</dt><dd class="low">52</dd></div>
+      </dl>
+      <p>补拍后，箭头从认对 97 张变成 128 张全对，却少了 1 格走路的电。和第一次读数相比，补拍救回 3 局，也拖垮了 13 局。</p>
+    </a>
+    <a class="card next" href="惜电.html" aria-labelledby="s5 h5">
+      <div class="top"><svg class="badge" viewBox="0 0 36 36" style="--tint:#f4e6b8" aria-hidden="true">
+        <rect x="3" y="9" width="28" height="19" rx="5" fill="#fff7d6" stroke="#cda9ff" stroke-width="2.3"/>
+        <path d="M33 15V22" stroke="#cda9ff" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="12" width="15" height="13" rx="2" fill="#8775de"/>
+        <path d="M19 4L11 19H17L15 31L25 15H19Z" stroke="#97652b" stroke-width="1.6" stroke-linejoin="round" fill="#ffd560"/>
+      </svg><span id="s5">05　惜电</span><svg class="go" aria-hidden="true"><use href="#go"/></svg></div>
+      <h3 id="h5">让小芽自己决定，哪次值得补拍？</h3>
+      <p class="unit">384 张新绕远图 · 每局 12 格电 · 通关数</p>
+      <dl>
+        <div><dt>信第一次</dt><dd>197</dd></div><div><dt>自己选</dt><dd>206</dd></div><div><dt>只检查方向</dt><dd>208</dd></div>
+      </dl>
+      <p>只靠记忆过 205 张，每次补拍过 157 张。用 128 张旧图选好规则后，小芽只凭已见信息补拍了 25 次。比起信第一次，多过 11 张，丢了 2 张。保留方向检查，取消补拍，反而又多过 2 张。</p>
+    </a>
+  </div>
+</section>
+<section class="guide section" id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle">亲手查一次错</h2>
+  <ol>
+    <li><b>先看行为</b>打开<a href="问路.html">问路</a>，盯住第一个岔路口。停在做决定之前，数数还剩几格电。</li>
+    <li><b>再做猜测</b>假如离终点至少还有 12 步，手里正好 12 格电，补拍能帮上忙吗？</li>
+    <li><b>只改一件事</b>同一关换个选法，走完再看最短路。分清是看错了路标，还是看对了却没电走。</li>
+  </ol>
+</section>
+</main>
+<footer><span>初芽 · 本地合成实验　页面操作不会改写练习记录。</span><a href="#first">回到两块石头 ↑</a></footer>
+<script type="application/json" id="routes">{"q":[0,1,2,7,6,7,6,7,6,7,6,7,6,7,6,7,6,7,6,7,6,7,6,7,6],"edge":[0,1,2,7,6,11,10,15,20,21,22,23,24]}</script>
+<script>
+"use strict";
+function init(doc){
+  const $=id=>doc.getElementById(id);
+  const paths=JSON.parse($("routes").textContent);
+  const at=n=>[87+68*(n%5),43+68*Math.floor(n/5)];
+  const where=n=>"第 "+(1+Math.floor(n/5))+" 行第 "+(1+n%5)+" 列";
+  let mode="q", predictedRight=false;
+  function place(path,n){
+    const position=path[n], [x,y]=at(position);
+    $("bot").style.transform="translate("+x+"px,"+y+"px)";
+    $("trail").setAttribute("points",path.slice(0,n+1).map(i=>at(i).join(",")).join(" "));
+    $("trail").setAttribute("stroke",mode==="q"&&n>=5?"#ffca87":"#8cdbff");
+    $("mapText").textContent="小芽现在位于"+where(position)+"。两块石头分别在第 2 行第 4 列和第 3 行第 3 列。终点在右下角。";
+  }
+  function show(n){
+    const path=paths[mode], end=path.length-1, atEnd=n===end;
+    place(path,n);
+    const cell=path[n];
+    $("step").max=end;$("step").value=n;
+    $("stepLabel").textContent=n+" / "+end+" 步";
+    const note=atEnd?(cell===24?"走到了太阳下":"步数用完，仍在折返"):where(cell);
+    $("position").textContent="第 "+n+" 步　"+note;
+    $("step").setAttribute("aria-valuetext","第 "+n+" 步，"+note);
+    $("finish").textContent=atEnd?"看分岔":"看结局";
+  }
+  function compare(next){
+    mode=next;
+    for(const k of ["q","edge"])$(k).setAttribute("aria-pressed",String(mode===k));
+    $("result").textContent=mode==="q"?(predictedRight?"猜中了！第 5 步向右。":"它却在第 5 步向右了。"):"第 5 步改走下方，12 步到达。";
+    $("answer").textContent=mode==="q"?"右边的分数约为 −0.46，高于下方的 −2.00。它在两格之间来回走，24 步也没走出来。试试加上路段记忆。":"它记得刚从右边来，先挑走过次数最少的路段，再比分数。分数表没变，走法变了。";
+    show(5);
+  }
+  function guess(right){
+    predictedRight=right;
+    $("guess").hidden=true;$("replay").hidden=false;$("hints").setAttribute("visibility","hidden");
+    compare("q");$("q").focus({preventScroll:true});
+  }
+  $("right").onclick=()=>guess(true);$("down").onclick=()=>guess(false);
+  $("q").onclick=()=>compare("q");$("edge").onclick=()=>compare("edge");
+  $("step").oninput=()=>show(Number($("step").value));
+  $("finish").onclick=()=>{const end=paths[mode].length-1;show(Number($("step").value)===end?5:end);};
+  $("retry").onclick=()=>{
+    mode="q";place(paths.q,4);$("position").textContent="第 4 步　虚线是小芽刚走过的路";
+    $("hints").setAttribute("visibility","visible");$("replay").hidden=true;$("guess").hidden=false;
+    $(predictedRight?"right":"down").focus({preventScroll:true});
+  };
+  $("guess").hidden=false;
+}
+init(document);
+</script>
+</body>
+</html>

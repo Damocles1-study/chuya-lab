@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>初芽 · 教小芽转个弯</title>
+<link rel="stylesheet" href="实验室/lab.css">
+<link rel="stylesheet" href="实验室/night.css">
+<script defer src="实验室/observations.js"></script>
+<script defer src="实验室/engine.js"></script>
+<script defer src="实验室/scene.js"></script>
+<script defer src="实验室/lab.js"></script>
+<script defer src="实验室/evidence.js"></script>
+</head>
+<body class="chapter deck0">
+<svg class="defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 100 100">
+<defs>
+ <linearGradient id="enamel" x1="0" y1=".2" x2=".78" y2="1"><stop stop-color="#fffdeb"/><stop offset=".39" stop-color="#f2f2ff"/><stop offset=".68" stop-color="#c9d6ff"/><stop offset=".9" stop-color="#888dd6"/><stop offset="1" stop-color="#7169c3"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#f9e6bf"/><stop offset=".39" stop-color="#c9ecff"/><stop offset=".73" stop-color="#709fff"/><stop offset="1" stop-color="#bc8bfa"/></linearGradient>
+ <linearGradient id="glass" x1=".27" y1="0" x2=".55" y2="1"><stop stop-color="#415295"/><stop offset=".31" stop-color="#192552"/><stop offset=".61" stop-color="#0c1539"/><stop offset="1" stop-color="#263872"/></linearGradient>
+ <linearGradient id="azure" x1=".7" y1=".08" x2=".3" y2=".98"><stop stop-color="#92eaff"/><stop offset=".44" stop-color="#5eabff"/><stop offset="1" stop-color="#5143c7"/></linearGradient>
+ <linearGradient id="petal" x1=".05" y1=".03" x2=".84" y2=".87"><stop stop-color="#ffe1ab"/><stop offset=".47" stop-color="#fcacda"/><stop offset="1" stop-color="#8659e9"/></linearGradient>
+ <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#5587ff"/><stop offset=".44" stop-color="#755af6"/><stop offset="1" stop-color="#cf92ff"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#fffbd1"/><stop offset=".68" stop-color="#ffe1a7"/><stop offset="1" stop-color="#ffb679"/></radialGradient>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="50" cy="95" rx="34" ry="4" fill="#0b1236" opacity=".66"/>
+ <g stroke="#18214b" stroke-width="2">
+  <path d="M30 78q-6 4-7 11t8 7h6q7 0 6-10m28-8q6 4 7 11t-8 7h-6q-7 0-6-10" fill="url(#enamel)"/>
+  <path d="M29 65C20 92 39 92 49 92S79 93 71 65" fill="url(#enamel)"/>
+  <path d="M27 63c-7-1-17 10-14 17 2 4 8 3 12-2l5-7m42-7c7 0 16 8 15 14-1 6-8 6-12 0l-6-7" fill="url(#enamel)"/>
+ </g>
+ <path d="M30 68q5 10 20 10t20-10" fill="#5556a8"/>
+ <circle cx="48" cy="83" r="4" fill="#253566" stroke="#7c96dd" stroke-width="2"/>
+ <circle cx="48" cy="83" r="2.2" fill="#ffda91"/>
+ <path d="M31 66q12 8 42-1l3 5q-11 7-23 6-15 1-25-5Z" fill="url(#ribbon)" stroke="#2c3374" stroke-width="1.8"/>
+ <path d="M64 68q15 2 23-7l9-3-3 7 4 3c-13 0-13 8-28 4" fill="url(#ribbon)" stroke="#413595" stroke-width="1.5"/>
+ <path d="M46 31Q44 18 60 12M45 31Q43 23 30 17" fill="none" stroke="#a2dcff" stroke-width="3"/>
+ <path d="M46 24C42 6 61 4 79 2 78 20 66 27 46 24Z" fill="url(#azure)" stroke="#bcddff" stroke-width="1.3"/>
+ <path d="M47 23 58 16Q70 10 78 3 73 24 47 23Z" fill="#4958d0"/>
+ <path d="M46 24Q54 12 71 8M54 17l9 1" fill="none" stroke="#edffff" stroke-width="1.6"/>
+ <path d="M42 26Q26 29 17 9C33 8 41 11 42 26Z" fill="url(#petal)" stroke="#f5cbdc" stroke-width="1.3"/>
+ <path d="M42 26Q33 16 22 12" stroke="#fff0cd" fill="none" stroke-width="1.7"/>
+ <path d="M12 51C12 31 27 26 49 26S88 30 88 51Q88 72 59 72H38Q12 71 12 51Z" fill="url(#enamel)" stroke="#192453" stroke-width="2.5"/>
+ <path d="M13 50C13 31 30 27 48 27S83 31 86 46" fill="none" stroke="#fff9dc" stroke-width="2"/>
+ <rect x="9" y="44" width="9" height="17" rx="4" fill="url(#rim)" stroke="#304074" stroke-width="1.5"/>
+ <rect x="78" y="43" width="12" height="19" rx="5" fill="url(#azure)" stroke="#283563" stroke-width="1.8"/>
+ <path d="M85 47v9" stroke="#c1e4ff" stroke-width="1.8"/>
+ <path d="M16 51C16 37 27 34 45 34S76 36 76 51Q76 66 46 66T16 51Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+ <path d="M20 46q2-8 14-9l-9 10Z" fill="#c7e5ff" opacity=".22"/>
+ <path d="M28 39q9-4 25-3" fill="none" stroke="#d0eaff" stroke-width="1.5" opacity=".84"/>
+ <g fill="#a5e6ff">
+  <rect x="29" y="43" width="7" height="13" rx="3.5"/><rect x="55" y="43" width="7" height="13" rx="3.5"/>
+  <path d="M42 55q3 4 7 0" fill="none" stroke="#b4ebff" stroke-width="2.3"/>
+ </g>
+ <path d="M32 45v6m26-6v6" stroke="#edffff" stroke-width="3"/>
+ <path d="M25 56h4m33 0h4" stroke="#fdb6c0" stroke-width="2.6"/>
+ <path d="M67 64l5-2" stroke="#555fa2" stroke-width="1.4"/>
+</g>
+    </symbol>
+    <symbol id="rock" viewBox="0 0 100 100">
+<ellipse cx="50" cy="86" rx="44" ry="8" fill="#0b1230" opacity=".76"/>
+<path d="m4 74 9-29 19-17 16-13 28 4 16 30 5 26-19 10-47 3Z" fill="#343660" stroke="#a49dde" stroke-width="2" stroke-linejoin="round"/>
+<path d="M5 73 14 44 33 28 49 16 76 20 56 37 34 45Z" fill="#7673b1"/>
+<path d="m5 73 32-31 22-6-11 27-14 23Z" fill="#535793"/>
+<path d="M15 45 49 15 75 20 46 28 29 45Z" fill="#a7a3d0"/>
+<path d="m34 87 13-25 22-16 8-24 14 28 4 25-16 9Z" fill="#343668"/>
+<path d="m71 47 6-25 14 28-9-8-3 25Z" fill="#58518c"/>
+<path d="m5 74 31 10 34-5 16-12 10 9-16 9-49 3Z" fill="#242952"/>
+<path d="m17 43 16-12 16-15 18 3M45 44l8-6m-25 29 7-10m33-18 6-12" fill="none" stroke="#beb4ff" stroke-linecap="round" stroke-width="2"/>
+<path d="M13 48 33 31l-2-4 18-9 17 4-9 5-16-2-7 9 3 6-15 1-8 10" fill="#6c88c2"/>
+<path d="M23 39 36 28l13-9 10 3m-6 5 5 2" fill="none" stroke="#a7d7ef" stroke-width="3" stroke-linecap="round"/>
+<path d="M16 78q-1-13-10-18 7 0 14 14-2-20 4-24 2 13-5 29M79 84q-1-12 8-17-3 11-8 17" fill="#8197e2"/>
+    </symbol>
+    <symbol id="goal" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="43" fill="#ffa674" opacity=".09"/>
+<circle cx="50" cy="50" r="32" fill="#ffd78a" opacity=".23"/>
+<circle cx="50" cy="50" r="23" fill="url(#lamp)" stroke="#ffecca" stroke-width="1.8"/>
+<path d="M33 44Q38 32 48 32M32 51v1" stroke="#fff9dc" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M50 3v13M50 84v13M3 50h13m68 0h13M18 18l8 8m48 48 8 8m0-64-8 8M26 74l-8 8" stroke="#ffcf89" stroke-width="3.5" stroke-linecap="round"/>
+<path d="m33 10 2 5m30 70 2 5M10 33l5 2m70 30 5 2m-80 0 5-2m70-30 5-2M33 90l2-5m30-70 2-5" fill="none" stroke="#ffce92" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="playIcon" viewBox="0 0 20 20"><path d="M5 3 16 10 5 17Z" fill="currentColor"/></symbol>
+    <symbol id="pauseIcon" viewBox="0 0 20 20"><path d="M7 4v12M13 4v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="prevIcon" viewBox="0 0 20 20"><path d="M4 4v12M16 4l-9 6 9 6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="nextIcon" viewBox="0 0 20 20"><path d="M16 4v12M4 4l9 6-9 6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<header id="top"><a href="#top" class="brand"><svg aria-hidden="true"><use href="#leaf"/></svg>初芽</a><nav class="families" aria-label="初芽实验"><a aria-current="page" href="#top">转弯</a><a href="双灯.html">双灯</a><a href="合行/index.html">合行</a><a href="成长记录.html">成长记录</a></nav><nav class="folio" aria-label="本页"><a href="#desk">教它走</a><a href="#write">自己写</a><a href="#proof">五次对照</a><a href="#papers">读原理</a></nav></header>
+<main>
+  <div class="hero">
+    <div class="hero-art" aria-hidden="true"><svg width="520" height="236" viewBox="0 0 520 236" fill="none"></svg></div>
+    <span class="meta">路径回放　·　Q 学习</span>
+    <h1>第五步，向哪边走？</h1>
+    <p>小芽练了 1,024 局，还是在 6 和 7 号格之间打转。<br>倒过来教它走一遍，能让它转弯吗？</p>
+  </div>
+  <div id="fallback" class="paper">
+    <h2>先在纸上走两步</h2>
+    <p>从 18 走到 19 扣 1 分，从 19 走到 24 得 12 分。初分全是 0。每次把这一步的分数改成「眼前得分 + 0.9 × 下一格最高分」，到终点就只算眼前得分。先算 19，再算 18。反过来算一次，18 的答案还一样吗？</p>
+    <p>互动区需要启用 JavaScript 并保留同目录的「实验室」文件夹。打不开时仍可读下方原理与<a href="成长记录.html">原始记录</a>。</p>
+  </div>
+  <div id="lab" hidden>
+    <section id="desk" class="desk" aria-label="演示和复习">
+      <figure class="lake">
+        <div class="topline">
+          <b id="moment">岔路口</b>
+          <div class="zoom"><label for="zoom">缩放</label><input id="zoom" type="range" min="100" max="190" step="5" value="100"><output for="zoom" id="magnify">100%</output></div>
+        </div>
+        <div class="map-view">
+          <svg id="map" tabindex="0" role="img" aria-label="两石地图。聚焦后用空格播放，左右单步，按加减号缩放。" aria-describedby="mapDesc" viewBox="0 0 400 400"></svg>
+        </div>
+        <figcaption>
+          <div class="legend" id="mapDesc"><span><i class="mark trace"></i>走过的路</span><span><i class="mark lesson"></i>示范路线</span><span><i class="mark shadow"></i>原走法</span></div>
+          <div id="drawTip" role="status" hidden></div>
+          <div id="transport" class="transport">
+            <button class="primary" id="play"><svg aria-hidden="true"><use id="playPic" href="#playIcon"/></svg><span id="playText">播放</span></button>
+            <button id="prev" class="icon" aria-label="上一步" title="上一步"><svg aria-hidden="true"><use href="#prevIcon"/></svg></button>
+            <input id="time" type="range" min="0" max="14" step=".01" value="0" aria-label="时间轴，左右键按整步移动">
+            <button id="next" class="icon" aria-label="下一步" title="下一步"><svg aria-hidden="true"><use href="#nextIcon"/></svg></button>
+            <select id="speed" aria-label="播放速度"><option value=".5">0.5 倍</option><option value="1" selected>原速</option><option value="2">2 倍</option><option value="4">4 倍</option></select>
+          </div>
+          <div id="pen" hidden>
+            <button id="undo">退一格</button><button id="cancel">取消</button><button id="teach" class="primary">教它这条路</button>
+          </div>
+        </figcaption>
+      </figure>
+      <div class="panel">
+        <div class="topline"><h2>教它转弯</h2><button id="draw" class="subtle">自己画路线 ↗</button></div>
+        <div class="inset">
+          <p id="story"></p>
+          <div class="modes" role="group" aria-label="同一段示范的更新顺序">
+            <button data-order="reverse" aria-pressed="true">倒着教</button>
+            <button data-order="forward" aria-pressed="false">顺着教</button>
+            <button data-order="shuffle" aria-pressed="false">打乱教</button>
+          </div>
+          <p id="cue" class="note"></p>
+          <div class="barhead"><b>6 号格的分数</b><span>旧值 → 教完</span></div>
+          <div id="scores" aria-label="6 号格四个方向的新旧分数"></div>
+          <p id="outcome" class="accent"></p>
+          <div class="tune"><label for="alpha">每次改多少 <span>α</span></label><input id="alpha" type="range" min="0" max="100" value="100"><output id="a" for="alpha"></output></div>
+          <div class="tune"><label for="gamma">未来打几折 <span>γ</span></label><input id="gamma" type="range" min="0" max="100" value="90"><output id="g" for="gamma"></output></div>
+          <div class="lastrow">
+            <select id="start" aria-label="初始分数"><option value="warm">沿用 1,024 局的分数</option><option value="cold">全部从零开始</option></select>
+            <button id="reset" class="subtle">恢复示范</button>
+          </div>
+          <p id="activeRule" hidden></p>
+        </div>
+      </div>
+    </section>
+    <div class="under">
+      <p id="readout"></p><span><a href="#ledger" id="openLedger">逐步核算</a>　<a href="#write">自己写公式</a></span>
+    </div>
+    <p class="sr" id="activity" role="status"></p>
+    <section class="scan" aria-labelledby="compareTitle">
+      <div>
+        <h3 id="compareTitle">一次看清三种顺序</h3>
+        <p class="note" id="axisNote"></p>
+        <svg id="sweep" role="img" viewBox="0 0 520 160" aria-describedby="sweepHint" aria-label="三种顺序在不同学习率下的分数曲线。也可用下方滑杆逐点读数。"></svg>
+        <div class="tune">
+          <label for="scanRate">拖动学习率</label><input type="range" id="scanRate" min="0" max="100" value="100">
+          <output id="currentRate" for="scanRate"></output>
+        </div>
+      </div>
+      <div>
+        <table>
+          <caption id="scanCaption">同一次示范，分别从原表开始</caption>
+          <thead><tr><th>教法</th><th>这步分数</th><th>本图结果</th><th>首次到达的 α</th></tr></thead>
+          <tbody id="compareRows"></tbody>
+        </table>
+        <p class="note" id="sweepHint">固定路线、初始分、公式和折扣。学习率从 0 到 1 每隔 0.01 试一次。首次成功只指这 101 个试点，后面仍可能失败。</p>
+        <p id="scanNote" class="note"></p>
+        <p id="orderCount" class="sample-note"></p>
+      </div>
+    </section>
+    <div class="footnote">
+      <details id="ledger"><summary>查每次改分的依据与整条路线</summary>
+        <p id="course"></p>
+        <p>Q 是小芽给某个路口、某个出口的估分。每走一步扣 1 分，走到太阳那一步直接得 12 分。到终点后没有下一步，所以未来分取 0。其他格只取可走方向的最高分。方向同分先选右，再选下、左、上。</p>
+        <p>每次复习只改一个出口，算完立刻写回。表中「目标」按标准规则计算，「新分」使用你当前的规则。显示值四舍五入，判断用原值。</p>
+        <table><caption>这次复习用到的每一步</caption><thead><tr><th>次序</th><th>示范</th><th>旧分</th><th>眼前</th><th>未来</th><th>目标</th><th>新分</th></tr></thead><tbody id="rows"></tbody></table>
+        <p id="journeys"></p>
+      </details>
+      <details><summary>键盘、触屏与减动</summary>
+        <p>拖时间轴可停在两格之间。聚焦地图，空格播放或暂停，左右方向键单步，Home 与 End 到两端，+ 和 − 放大或缩小。缩放跟随当前动作，随时可调回 100%。</p>
+        <p>选「自己画路线 ↗」，从 6 出发拖过相邻空格，或用方向键逐格画。退回上一格即可擦除，Esc 取消。系统开启减少动态时默认按格播放，也能在下方切换。</p>
+        <label class="check"><input id="still" type="checkbox"> 按格播放，停用平移动画</label>
+      </details>
+    </div>
+    <section id="write" class="chapter">
+      <div class="heading"><span class="meta">亲手写　·　1992 年的 Q 学习</span><h2>下一步的好消息，怎么算回这一步？</h2></div>
+      <div class="split">
+        <div class="paper">
+          <h3>先手算一个数</h3>
+          <p>从 19 走到太阳，得 12 分。再倒回来想，从 18 走到 19 要扣 1 分，未来的 12 分只算九折。这次直接用新估计替换旧分，18 向右该记多少分？</p>
+          <div class="answer">
+            <label for="guess">18 → 19</label>
+            <input type="text" id="guess" inputmode="decimal" maxlength="16" autocomplete="off" placeholder="填分数">
+            <button id="answer">验算</button>
+          </div>
+          <p id="feedback" role="status" class="note">纸题固定用 α = 1、γ = 0.9，和上方滑杆分开。</p>
+          <details><summary>看看算式</summary><p>−1 + 0.9 × 12 = 9.8。若从零分顺着算，先碰到 18 → 19 时还没学过最后一步，眼下只能记 −1。两种顺序都只用一次，差别就出在何时看到那个 12。</p></details>
+        </div>
+        <div class="paper">
+          <h3>把这一行交给小芽运行</h3>
+          <p>先算目标 <code>r + g*v</code>。用它减掉旧分 <code>q</code>，只拿差距的 <code>a</code> 倍加回旧分。也可以试试你自己的算法。</p>
+          <label for="formula" class="note">q 旧分　a 学习率　r 眼前得分　g 折扣　v 下一格最高分</label>
+          <div class="editor"><span>新分 =</span><input type="text" id="formula" maxlength="120" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="在这里写算式"></div>
+          <div class="row"><button id="use" class="primary">用我的算式试跑</button><button id="sample">填入示例</button><button id="normal" class="subtle">恢复标准</button></div>
+          <p id="testFormula" role="status" class="note">可用数字、五个字母、括号和 + − * /。只在这张网页里计算。</p>
+          <a href="#desk" id="backToRun" hidden>回到地图，看我写的这一次</a>
+        </div>
+      </div>
+      <div class="transfer">
+        <div><h3>教会这一处，换张图呢？</h3><p>从各图起点走 24 步，改分前后各走一次。只认当前格和能走的出口，别的地方即使有石头也看不见。</p></div>
+        <div><b id="delta"></b><p id="impact"></p><a href="#proof" id="sendTest">把这张新表放进第一组对照</a></div>
+      </div>
+      <div class="study">
+        <div>
+          <span class="meta">双机实测　·　2026.12.29</span>
+          <h3>多走通 15 张，丢了哪一张？</h3>
+          <p>用 1,024 局的原表倒着教那 6 步。另取 512 张与原 96 张不重合的图，通关数从 345 增到 359。第 318 张却从 8 步到达变成原地打转。</p>
+          <p class="note">Windows 实跑，Mac 复算一致。这里重播固定记录的条件，学习率 1、折扣 0.9。其他实验用过其中部分地图。</p>
+        </div>
+        <div>
+          <h3>能只救回这一张吗？</h3>
+          <p>盯住第 3 步。两个路口在小芽眼里一样，路口后面的石头却变了。看完试着只还原一个分数，再到「找退步」看看代价。</p>
+          <a id="trace318" href="#proofBody">复盘第 318 张　→</a>
+        </div>
+      </div>
+    </section>
+    <section id="proof" class="chapter">
+      <div class="heading"><span class="meta">初芽　·　五次对照</span><h2>小芽究竟多学会了什么？</h2></div>
+      <div id="proofBody" hidden>
+        <div class="stages" role="group" aria-label="五次原实验">
+          <button data-stage="0" aria-pressed="true"><small>01</small> 绕路</button><button data-stage="1" aria-pressed="false"><small>02</small> 记路</button><button data-stage="2" aria-pressed="false"><small>03</small> 看路</button><button data-stage="3" aria-pressed="false"><small>04</small> 问路</button><button data-stage="4" aria-pressed="false"><small>05</small> 惜电</button>
+        </div>
+        <div class="desk archive">
+          <figure class="lake">
+            <div class="topline"><b id="caseName"></b><label for="case">拖动换样本</label><input id="case" type="range" min="1" max="32" value="1"></div>
+            <div class="map-view"><svg id="other" viewBox="0 0 400 400" tabindex="0" role="img" aria-label="对照轨迹" aria-describedby="caseInfo"></svg>
+              <div id="pixelPane" hidden><canvas width="256" height="256" id="pixels" aria-label="可拖动的二值路标" role="img" aria-describedby="caseInfo"></canvas></div>
+            </div>
+            <figcaption>
+              <div id="routePlayer">
+                <div class="legend"><span><i class="trace mark"></i>当前走法</span><span><i class="shadow mark"></i><span id="refName"></span></span></div>
+                <div class="transport"><button id="otherPlay" class="primary">回放</button><input type="range" id="otherTime" min="0" max="24" step=".01" value="0" aria-label="两条路线的脚步，方向键单步"><output id="otherStep" for="otherTime"></output></div>
+              </div>
+              <div id="photoControls" hidden>
+                <div class="tune"><label for="dx">左右移</label><input type="range" id="dx" min="-4" max="4" value="0"><output for="dx" id="xShift"></output></div>
+                <div class="tune"><label for="dy">上下移</label><input type="range" id="dy" min="-4" max="4" value="0"><output for="dy" id="yShift"></output></div>
+              </div>
+            </figcaption>
+          </figure>
+          <div class="panel">
+            <div class="inset">
+              <h3 id="challenge"></h3>
+              <p class="note" id="question"></p>
+              <div id="method" class="row"><label for="variant">试法</label><select id="variant"></select></div>
+              <div id="training" class="tune"><label for="episode">已练局数</label><input type="range" id="episode" min="0" max="11" value="11"><output id="trials" for="episode"></output></div>
+              <div id="budget" hidden>
+                <div class="tune"><label for="gap">分差小于</label><input id="gap" type="range" min="0" max="1600" step="10" value="100"><output id="threshold" for="gap"></output></div>
+                <div class="tune"><label for="reserve">余量至少</label><input id="reserve" type="range" min="0" max="6" value="3"><output id="extra" for="reserve"></output></div>
+              </div>
+              <p class="accent" id="totals"></p>
+              <p id="paired" class="note"></p>
+              <div class="row">
+                <button id="repair" hidden>只还原 6 → 11</button><button id="gain">找新通过</button><button id="loss">找退步</button><button id="restoreStage" class="subtle">恢复这组</button>
+              </div>
+              <p id="caseInfo"></p><p id="policy" class="note"></p>
+              <details><summary>这组的条件、数据与原记录</summary><p id="limits"></p><p id="pairRoute"></p><a id="studyLink" href="绕路.html">进入这一关 →</a>　<a id="original" href="index.html" target="_blank" rel="noopener">查原实验（本地新窗口）</a></details>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="paper" id="proofFallback">对照台还没就绪。纸上可以先比较<a href="成长记录.html">五次记录</a>。</p>
+    </section>
+  </div>
+  <section class="chapter" id="papers">
+    <div class="heading"><span class="meta">实验的来处</span><h2>三篇论文，留给你三个能动手的问题</h2></div>
+    <article><time>1992</time><div>
+      <h3>Watkins 与 Dayan　给出口打分</h3>
+      <p>一次只看到走过的那个出口。用眼前奖惩和下一处的最佳估计来修正它。试把学习率拉到 0，看再好的示范还能不能改变分数。</p>
+      <p class="note">《Q-learning》，第 2 节，Machine Learning 8，279–292。DOI 10.1007/BF00992698。论文分析了特定条件下的收敛。只看局部、拿一段示范学一次，没有这种保证。</p>
+    </div></article>
+    <article><time>1992</time><div>
+      <h3>Lin　把走过的路倒着复习</h3>
+      <p>经历过一次的东西，也可以存起来再学。把分数全部归零，顺着和倒着各教一次，对照 18 → 19 那一行。倒着的是更新顺序，小芽走向太阳的方向没变。</p>
+      <p class="note">《Self-improving reactive agents based on reinforcement learning, planning and teaching》，第 2.3 节，特别是第 299 页。DOI 10.1007/BF00992699。这里只借用逆序回放，省去了原文的神经网络和经验筛选。</p>
+    </div></article>
+    <article><time>2015</time><div>
+      <h3>Mnih 等　让经验跳出原来的顺序</h3>
+      <p>深度 Q 网络从经验池中随机抽取小批样本。试试「打乱教」，去查第 6 格更新时第 11 格是否已经学过。换一条路线，答案还一样吗？</p>
+      <p class="note">《Human-level control through deep reinforcement learning》，Methods 与算法 1，Nature 518，529–533。DOI 10.1038/nature14236。这里用固定种子对一段路洗牌，每步只学一次。没有训练深度网络、经验池和目标网络。</p>
+    </div></article>
+    <div class="paper after">
+      <h3>下一次，让 AI 帮你做哪一段？</h3>
+      <p>先自己定奖励、画路线、算一行。能说出哪一行会变，再请 AI 帮忙扩展地图或补测试。保留一批双方都没看过的新图，先说好比什么，再揭开结果。本页的 32 张图已可反复查看，适合找反例，不能再当盲测。</p>
+    </div>
+  </section>
+</main>
+<footer><a href="双灯.html">双灯 · 从亮度训练小网络</a><a href="合行/index.html">合行 · 看图再出发</a><span>合成地图与路标　·　不联网，不写入原记录，刷新后重置。</span><a href="#top">回到岔路口 ↑</a></footer>
+</body>
+</html>

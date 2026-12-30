@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="236" viewBox="0 0 520 236" fill="none">
+<defs>
+ <linearGradient id="ledge" x2="0" y2="1"><stop stop-color="#423e8a"/><stop offset=".5" stop-color="#1f285a"/><stop offset="1" stop-color="#10132b"/></linearGradient>
+ <linearGradient id="blades" x1=".3" y1="0" x2=".56" y2=".9"><stop stop-color="#859dff"/><stop offset="1" stop-color="#1d285f"/></linearGradient>
+ <linearGradient id="bell" x1=".2" y1=".1" x2=".6" y2="1"><stop stop-color="#ffe7ed"/><stop offset=".4" stop-color="#ccafff"/><stop offset=".8" stop-color="#7550c3"/></linearGradient>
+ <g id="stem">
+  <path d="M0 0q11-40-17-87m11 53 7-24M-8-67l-19-12" stroke="url(#blades)" stroke-width="2"/>
+  <path d="M0 0Q0-31-42-46q16 0 39 20M1-1Q1-23 16-48 3-37-1-23M-5-34q-6-16-20-21 20 1 20 21" fill="url(#blades)"/>
+  <g fill="url(#bell)">
+   <path d="M-13-79q-21 1-21-16 13 1 16 9-6-12-3-18 11 7 9 18 3-8 10-10 0 12-11 17"/>
+   <path d="M2-50q-10-12-6-18 6 6 6 10 3-12 13-14Q17-56 2-50"/>
+  </g>
+  <path d="M-22-92l7 9m21 25 3-6" stroke="#ffd693" stroke-width="3" stroke-linecap="round"/>
+ </g>
+ <g id="grass" fill="url(#blades)">
+  <path d="M0 0q-2-26-19-43 19 5 23 43Q8-31 2-69 15-46 10-3q16-39 43-46Q17-20 13 0q24-23 44-20Q36-17 19 0Z"/>
+  <path d="M6-4q-6-49-19-63M6-4q7-44 23-68M6-4q17-35 48-49" fill="none" stroke="#8494f5" stroke-width="1"/>
+ </g>
+ <path id="star" d="M0-10Q1-1 7 0 1 1 0 10-1 1-7 0-1-1 0-10" fill="#ffe0ab"/>
+</defs>
+<use href="#star" transform="translate(211 65) scale(.77)"/>
+<use href="#star" transform="translate(409 56) scale(.58)"/>
+<use href="#star" transform="translate(438 87) scale(1)"/>
+<path d="M96 215q67-11 103-24t71-12l57-6 54 10 146-20v85H65" fill="url(#ledge)"/>
+<path d="M86 217q60-8 86-17l69-18 58-6h55l29 12-80-4-57 13-50-1Z" fill="#6661ae"/>
+<path d="m163 203 78-22 56-5 68 5-8 4-65-4-26 4-38 2Z" fill="#daade4"/>
+<path d="m199 198 68-11-24 9-9 22-19-8-59 6m126-28 48 3-31 6-35 24 13-17Z" fill="#383b79"/>
+<path d="m257 190 39-7 35 4-22 4-17-4Z" fill="#ffc895" opacity=".82"/>
+<path d="M119 218q79-11 127-14 155-13 279-36v72H5" fill="#11152e" opacity=".76"/>
+<use href="#grass" transform="translate(379 201) scale(1.55 .99)"/>
+<use href="#stem" transform="translate(492 210) rotate(15) scale(1.64)"/>
+<use href="#stem" transform="translate(410 194) rotate(-8) scale(.86)"/>
+<use href="#grass" transform="translate(463 192) rotate(-8) scale(-1.4 1.6)"/>
+<use href="#grass" transform="translate(402 191) rotate(14) scale(1.35)"/>
+<use href="#grass" transform="translate(233 190) rotate(-26) scale(-.7 .83)"/>
+<use href="#stem" transform="translate(205 201) rotate(-13) scale(.76)"/>
+<ellipse cx="313" cy="184" rx="56" ry="6" fill="#201940"/>
+<g transform="translate(232 27) scale(1.63)">
+ <path d="M66 65C98 59 95 37 125 40l-9 6 9 5c-19-3-20 25-55 23" fill="url(#ribbon)" stroke="#5949ad" stroke-width="1.2"/>
+ <path d="M87 63q15-22 31-20" stroke="#d0a4ff" stroke-width="1.5"/>
+ <defs>
+ <linearGradient id="enamel" x1="0" y1=".2" x2=".78" y2="1"><stop stop-color="#fffdeb"/><stop offset=".39" stop-color="#f2f2ff"/><stop offset=".68" stop-color="#c9d6ff"/><stop offset=".9" stop-color="#888dd6"/><stop offset="1" stop-color="#7169c3"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#f9e6bf"/><stop offset=".39" stop-color="#c9ecff"/><stop offset=".73" stop-color="#709fff"/><stop offset="1" stop-color="#bc8bfa"/></linearGradient>
+ <linearGradient id="glass" x1=".27" y1="0" x2=".55" y2="1"><stop stop-color="#415295"/><stop offset=".31" stop-color="#192552"/><stop offset=".61" stop-color="#0c1539"/><stop offset="1" stop-color="#263872"/></linearGradient>
+ <linearGradient id="azure" x1=".7" y1=".08" x2=".3" y2=".98"><stop stop-color="#92eaff"/><stop offset=".44" stop-color="#5eabff"/><stop offset="1" stop-color="#5143c7"/></linearGradient>
+ <linearGradient id="petal" x1=".05" y1=".03" x2=".84" y2=".87"><stop stop-color="#ffe1ab"/><stop offset=".47" stop-color="#fcacda"/><stop offset="1" stop-color="#8659e9"/></linearGradient>
+ <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#5587ff"/><stop offset=".44" stop-color="#755af6"/><stop offset="1" stop-color="#cf92ff"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#fffbd1"/><stop offset=".68" stop-color="#ffe1a7"/><stop offset="1" stop-color="#ffb679"/></radialGradient>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="50" cy="95" rx="34" ry="4" fill="#0b1236" opacity=".66"/>
+ <g stroke="#18214b" stroke-width="2">
+  <path d="M30 78q-6 4-7 11t8 7h6q7 0 6-10m28-8q6 4 7 11t-8 7h-6q-7 0-6-10" fill="url(#enamel)"/>
+  <path d="M29 65C20 92 39 92 49 92S79 93 71 65" fill="url(#enamel)"/>
+  <path d="M27 63c-7-1-17 10-14 17 2 4 8 3 12-2l5-7m42-7c7 0 16 8 15 14-1 6-8 6-12 0l-6-7" fill="url(#enamel)"/>
+ </g>
+ <path d="M30 68q5 10 20 10t20-10" fill="#5556a8"/>
+ <circle cx="48" cy="83" r="4" fill="#253566" stroke="#7c96dd" stroke-width="2"/>
+ <circle cx="48" cy="83" r="2.2" fill="#ffda91"/>
+ <path d="M31 66q12 8 42-1l3 5q-11 7-23 6-15 1-25-5Z" fill="url(#ribbon)" stroke="#2c3374" stroke-width="1.8"/>
+ <path d="M64 68q15 2 23-7l9-3-3 7 4 3c-13 0-13 8-28 4" fill="url(#ribbon)" stroke="#413595" stroke-width="1.5"/>
+ <path d="M46 31Q44 18 60 12M45 31Q43 23 30 17" fill="none" stroke="#a2dcff" stroke-width="3"/>
+ <path d="M46 24C42 6 61 4 79 2 78 20 66 27 46 24Z" fill="url(#azure)" stroke="#bcddff" stroke-width="1.3"/>
+ <path d="M47 23 58 16Q70 10 78 3 73 24 47 23Z" fill="#4958d0"/>
+ <path d="M46 24Q54 12 71 8M54 17l9 1" fill="none" stroke="#edffff" stroke-width="1.6"/>
+ <path d="M42 26Q26 29 17 9C33 8 41 11 42 26Z" fill="url(#petal)" stroke="#f5cbdc" stroke-width="1.3"/>
+ <path d="M42 26Q33 16 22 12" stroke="#fff0cd" fill="none" stroke-width="1.7"/>
+ <path d="M12 51C12 31 27 26 49 26S88 30 88 51Q88 72 59 72H38Q12 71 12 51Z" fill="url(#enamel)" stroke="#192453" stroke-width="2.5"/>
+ <path d="M13 50C13 31 30 27 48 27S83 31 86 46" fill="none" stroke="#fff9dc" stroke-width="2"/>
+ <rect x="9" y="44" width="9" height="17" rx="4" fill="url(#rim)" stroke="#304074" stroke-width="1.5"/>
+ <rect x="78" y="43" width="12" height="19" rx="5" fill="url(#azure)" stroke="#283563" stroke-width="1.8"/>
+ <path d="M85 47v9" stroke="#c1e4ff" stroke-width="1.8"/>
+ <path d="M16 51C16 37 27 34 45 34S76 36 76 51Q76 66 46 66T16 51Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+ <path d="M20 46q2-8 14-9l-9 10Z" fill="#c7e5ff" opacity=".22"/>
+ <path d="M28 39q9-4 25-3" fill="none" stroke="#d0eaff" stroke-width="1.5" opacity=".84"/>
+ <g fill="#a5e6ff">
+  <rect x="29" y="43" width="7" height="13" rx="3.5"/><rect x="55" y="43" width="7" height="13" rx="3.5"/>
+  <path d="M42 55q3 4 7 0" fill="none" stroke="#b4ebff" stroke-width="2.3"/>
+ </g>
+ <path d="M32 45v6m26-6v6" stroke="#edffff" stroke-width="3"/>
+ <path d="M25 56h4m33 0h4" stroke="#fdb6c0" stroke-width="2.6"/>
+ <path d="M67 64l5-2" stroke="#555fa2" stroke-width="1.4"/>
+</g>
+
+</g>
+<use href="#grass" transform="translate(176 223) rotate(-16) scale(-.95 .61)"/>
+<use href="#stem" transform="translate(142 232) rotate(-25) scale(.53)"/>
+<use href="#grass" transform="translate(420 241) rotate(-18) scale(-1.98 .96)"/>
+<use href="#grass" transform="translate(452 221) rotate(15) scale(1.97 1.22)"/>
+<use href="#stem" transform="translate(427 247) rotate(-27) scale(.94)"/>
+<use href="#star" transform="translate(159 111) scale(.53)"/>
+<use href="#star" transform="translate(372 156) scale(.72)"/>
+<g fill="#ffcc8f"><circle cx="132" cy="137" r="2"/><circle cx="421" cy="117" r="1.5"/><circle cx="163" cy="149" r="2.8"/><circle cx="96" cy="192" r="2"/><circle cx="392" cy="89" r="1.5"/><circle cx="480" cy="112" r="2.8"/><circle cx="214" cy="161" r="2"/></g>
+</svg>
